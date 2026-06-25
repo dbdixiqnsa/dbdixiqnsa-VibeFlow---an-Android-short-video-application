@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 网络权限 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+
+    <!-- 定位权限 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
+
+    <!-- WiFi权限 -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+    <!-- 相机权限（扫码需要） -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- 蓝牙权限 -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+    <!-- 前台服务权限 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- 存储权限 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    
+    <!-- 音频权限 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- 震动权限 -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- 读取手机状态权限（用于获取手机号码） -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+
+    <!-- 通讯录权限 -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <!-- 数据网络权限（一键登录必需） -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+    <application
+        android:name=".TikTokApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/ic_tiktok_app"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_tiktok_loading"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Android_app"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:attributionTags="@array/attribution_tags"
+        android:largeHeap="true"
+        tools:targetApi="31">
+
+        <!-- 日志配置：禁用系统日志 -->
+        <meta-data
+            android:name="android.logging.suppress"
+            android:value="libc,tok.android_app,TrafficStats,Linux,ExoPlayerImpl,ExoPlayerImplInternal,vendor.display.enable_optimal_refresh_rate,vendor_display_prop" />
+
+        <!-- 腾讯地图 SDK 配置 -->
+        <meta-data
+            android:name="TencentMapSDK"
+            android:value="EE6BZ-WI3CJ-AHYF5-DPBLK-VZCNF-ZDFBJ" />
+
+        <!-- 支付宝沙箱环境配置 -->
+        <meta-data
+            android:name="alipay.sandbox"
+            android:value="true" />
+
+        <!-- 自定义日志过滤 -->
+        <meta-data
+            android:name="android.logging.pattern"
+            android:value="exclude:*avc:*denied*" />
+        
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+        
+        <!-- 登录页面（用于未登录时跳转） -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+        
+        <!-- 视频上传页面 -->
+        <activity
+            android:name=".VideoUploadActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Android_app" />
+        
+        <!-- 帮助页面 -->
+        <activity
+            android:name=".HelpActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 账号找回页面 -->
+        <activity
+            android:name=".AccountRecoveryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 设备信息页面 -->
+        <activity
+            android:name=".DeviceInfoActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- FAQ详情页面 -->
+        <activity
+            android:name=".FAQDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+        
+        <!-- 政策页面（用户协议 / 隐私政策） -->
+        <activity
+            android:name=".PolicyActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+        
+        <!-- MallActivity removed; Mall is now a fragment hosted inside MainActivity -->
+
+        <!-- ShanYan SDK activities removed -->
+
+        <!-- 注册页面 -->
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+        
+        <!-- 编辑个人信息页面 -->
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 更换封面页面 -->
+        <activity
+            android:name=".ChangeCoverActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 自定义裁剪页面 -->
+        <activity
+            android:name=".CustomCropActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- FileProvider，用于对外共享缓存文件给裁剪库 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        
+        <!-- UCrop activity（手动声明，避免Manifest合并问题） -->
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Android_app"
+            android:screenOrientation="portrait" />
+
+        <!-- 地区选择页面 -->
+        <activity
+            android:name=".RegionSelectActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 城市选择页面 -->
+        <activity
+            android:name=".CitySelectActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 区县选择页面 -->
+        <activity
+            android:name=".DistrictSelectActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 浅色主题 - 省份选择页面 -->
+        <activity
+            android:name=".LightRegionSelectActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 浅色主题 - 城市选择页面 -->
+        <activity
+            android:name=".LightCitySelectActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 浅色主题 - 区县选择页面 -->
+        <activity
+            android:name=".LightDistrictSelectActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 地址选址页面（地图选址 + 地区选址） -->
+        <activity
+            android:name=".AddressPickerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 修改名字页面 -->
+        <activity
+            android:name=".ModifyNameActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 修改简介页面 -->
+        <activity
+            android:name=".ModifySignatureActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 修改账号页面 -->
+        <activity
+            android:name=".ModifyAccountActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 登录方式选择页面 -->
+        <activity
+            android:name=".LoginMethodsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 搜索好友页面 -->
+        <activity
+            android:name=".AddFriendActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+        
+        <!-- 扫码页面 -->
+        <activity
+            android:name=".ScanQrActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+        
+        <!-- 查看他人主页 -->
+        <activity
+            android:name=".UserProfileActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 观看历史页面 -->
+        <activity
+            android:name=".WatchHistoryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 常访的人页面 -->
+        <activity
+            android:name=".VisitedUsersActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 黑名单页面 -->
+        <activity
+            android:name=".BlacklistActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 好友列表页面 -->
+        <activity
+            android:name=".FriendsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 聊天页面 -->
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <!-- 好友设置页面 -->
+        <activity
+            android:name=".ChatInfoActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+        <!-- 专用商家聊天页面 -->
+        <activity
+            android:name=".MerchantChatActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        
+        <!-- 商品详情页面 -->
+        <activity
+            android:name=".ProductDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 购物车页面 -->
+        <activity
+            android:name=".CartActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+        
+        <!-- 结算页面 -->
+        <activity
+            android:name=".CheckoutActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 优惠券选择页面 -->
+        <activity
+            android:name=".CouponSelectActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 店铺页面（通过进店按钮进入） -->
+        <activity
+            android:name=".StoreActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 开店申请页面 -->
+        <activity
+            android:name=".ShopApplicationActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 跟榜买排行榜页面 -->
+        <activity
+            android:name=".RankListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+        
+        <!-- 店铺提交表单页面（用于填写并上传开店申请资料） -->
+        <activity
+            android:name=".ShopSubmissionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 收货地址列表页面 -->
+        <activity
+            android:name=".AddressListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 新建收货地址页面 -->
+        <activity
+            android:name=".AddAddressActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 订单详情页面（支付成功后显示） -->
+        <activity
+            android:name=".OrderDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 订单列表页面 -->
+        <activity
+            android:name=".OrderListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 退款申请页面 -->
+        <activity
+            android:name=".RefundApplyActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 退款状态页面 -->
+        <activity
+            android:name=".RefundStatusActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 商品评价列表页面 -->
+        <activity
+            android:name=".ProductReviewsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 视频播放页面（用于"我"页面点击视频后的全屏播放） -->
+        <activity
+            android:name=".VideoPlayActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 搜索页面 -->
+        <activity
+            android:name=".SearchActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 创作者中心页面 -->
+        <activity
+            android:name=".CreatorCenterActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- AI聊天页面 -->
+        <activity
+            android:name=".AiChatActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 优惠券列表页面 -->
+        <activity
+            android:name=".CouponActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 优惠券大厅页面 -->
+        <activity
+            android:name=".CouponHallActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+        <!-- 优惠券大厅页面（浅色主题） -->
+        <activity
+            android:name=".CouponHallLightActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Android_app" />
+
+    </application>
+
+</manifest>

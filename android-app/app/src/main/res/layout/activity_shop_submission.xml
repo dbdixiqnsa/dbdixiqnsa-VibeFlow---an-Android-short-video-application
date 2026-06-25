@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#DCEDFF">
+
+    <!-- 自定义头部：左侧返回，居中标题，右侧占位用于居中对齐 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="#DCEDFF"
+        android:foregroundGravity="center_vertical"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="12dp"
+        android:fitsSystemWindows="true"
+        android:elevation="4dp">
+
+        <ImageButton
+            android:id="@+id/btn_back_submission"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center_vertical|start"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_back_black"
+            android:contentDescription="返回"/>
+
+        <TextView
+            android:id="@+id/tv_submission_title"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:paddingBottom="8dp"
+            android:text="入驻资料填写"
+            android:textColor="#000000"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"/>
+
+        <!-- 右侧占位，保持标题视觉居中 -->
+        <View
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center_vertical|end"
+            android:visibility="invisible"/>
+
+    </FrameLayout>
+
+    <!-- 滚动内容区：使用 NestedScrollView 并绑定 AppBarLayout 行为，实现 Toolbar 随滚动上移 -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nested_scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:paddingBottom="60dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="64dp"
+            android:padding="16dp">
+
+            <!-- 商家类型 下拉 Spinner -->
+            <Spinner
+                android:id="@+id/spinner_merchant_type"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input_shop_submission"
+                android:paddingLeft="12dp"
+                android:spinnerMode="dropdown"
+                android:layout_marginBottom="8dp"/>
+
+
+            <!-- 开店人信息 卡片 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/bg_white_card"
+                android:elevation="2dp">
+
+                <!-- 标题 -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="开店人信息"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#111111" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="请上传开店人的身份证"
+                    android:textSize="12sp"
+                    android:textColor="#888888"
+                    android:layout_marginTop="6dp"/>
+
+                <!-- 身份证上传区域，两列大图占位 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp"
+                    android:weightSum="2">
+
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="140dp"
+                        android:background="@drawable/bg_image_placeholder"
+                        android:layout_marginEnd="8dp">
+
+                        <ImageView
+                            android:id="@+id/iv_doc_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"/>
+
+                        <!-- 中央加入图标（仅在未选图时显示） -->
+                        <ImageView
+                            android:id="@+id/iv_add_1"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_add"
+                            android:background="@drawable/bg_icon_circle"
+                            android:tint="#1E88E5"/>
+
+                        <!-- 删除按钮，默认隐藏，选图后显示 -->
+                        <ImageButton
+                            android:id="@+id/btn_remove_1"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="end|top"
+                            android:layout_margin="6dp"
+                            android:background="@android:color/transparent"
+                            android:src="@drawable/ic_close"
+                            android:contentDescription="移除图片"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="上传人像面 *"
+                            android:textSize="12sp"
+                            android:textColor="#999999"
+                            android:gravity="center"
+                            android:layout_gravity="bottom"
+                            android:layout_marginBottom="8dp"/>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="140dp"
+                        android:background="@drawable/bg_image_placeholder"
+                        android:layout_marginStart="8dp">
+
+                        <ImageView
+                            android:id="@+id/iv_doc_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"/>
+
+                        <ImageView
+                            android:id="@+id/iv_add_2"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_add"
+                            android:background="@drawable/bg_icon_circle"
+                            android:tint="#1E88E5"/>
+
+                        <ImageButton
+                            android:id="@+id/btn_remove_2"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="end|top"
+                            android:layout_margin="6dp"
+                            android:background="@android:color/transparent"
+                            android:src="@drawable/ic_close"
+                            android:contentDescription="移除图片"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="上传国徽面 *"
+                            android:textSize="12sp"
+                            android:textColor="#999999"
+                            android:gravity="center"
+                            android:layout_gravity="bottom"
+                            android:layout_marginBottom="8dp"/>
+                    </FrameLayout>
+
+                    <!-- 隐藏的第三张证件占位（兼容旧逻辑） -->
+                    <ImageView
+                        android:id="@+id/iv_doc_3"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 店铺信息 卡片 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/bg_white_card"
+                android:layout_marginTop="12dp"
+                android:elevation="2dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="店铺信息"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#111111" />
+
+                <!-- (已用顶部 Spinner 替代，此处移除重复 id) -->
+
+                <!-- 联系人 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="联系人 *"
+                    android:textSize="14sp"
+                    android:textColor="#333333"
+                    android:layout_marginTop="12dp"/>
+                <EditText
+                    android:id="@+id/et_contact_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:paddingLeft="12dp"
+                    android:background="@drawable/bg_input_shop_submission"
+                    android:hint="请输入联系人姓名"
+                    android:textSize="14sp"
+                    android:layout_marginTop="8dp"/>
+
+            <!-- 联系电话 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="联系电话 *"
+                android:textSize="14sp"
+                android:textColor="#333333"
+                android:layout_marginTop="12dp"/>
+            <EditText
+                android:id="@+id/et_contact_phone"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:paddingLeft="12dp"
+                android:background="@drawable/bg_input_shop_submission"
+                android:hint="请输入联系电话"
+                android:inputType="phone"
+                android:textSize="14sp"
+                android:layout_marginTop="8dp"/>
+
+            <!-- 联系邮箱（选填） -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="联系人邮箱（选填）"
+                android:textSize="14sp"
+                android:textColor="#333333"
+                android:layout_marginTop="12dp"/>
+            <EditText
+                android:id="@+id/et_contact_email"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:paddingLeft="12dp"
+                android:background="@drawable/bg_input_shop_submission"
+                android:hint="请输入联系人邮箱"
+                android:inputType="textEmailAddress"
+                android:textSize="14sp"
+                android:layout_marginTop="8dp"/>
+                <!-- 店铺名称 行 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="店铺名称 *"
+                    android:textSize="14sp"
+                    android:textColor="#333333"
+                    android:layout_marginTop="12dp"/>
+                <EditText
+                    android:id="@+id/et_store_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:paddingLeft="12dp"
+                    android:background="@drawable/bg_input_shop_submission"
+                    android:hint="请输入店铺名称"
+                    android:textSize="14sp"
+                    android:layout_marginTop="8dp"/>
+
+                <!-- 营业执照编号 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="营业执照编号 *"
+                    android:textSize="14sp"
+                    android:textColor="#333333"
+                    android:layout_marginTop="12dp"/>
+                <EditText
+                    android:id="@+id/et_business_license_no"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:paddingLeft="12dp"
+                    android:background="@drawable/bg_input_shop_submission"
+                    android:hint="请输入营业执照编号"
+                    android:textSize="14sp"
+                    android:layout_marginTop="8dp"/>
+
+                <!-- 法定代表人身份证号 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="法定代表人身份证号 *"
+                    android:textSize="14sp"
+                    android:textColor="#333333"
+                    android:layout_marginTop="12dp"/>
+                <EditText
+                    android:id="@+id/et_legal_person_id"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:paddingLeft="12dp"
+                    android:background="@drawable/bg_input_shop_submission"
+                    android:hint="请输入法定代表人身份证号"
+                    android:textSize="14sp"
+                    android:layout_marginTop="8dp"/>
+
+            </LinearLayout>
+
+            <!-- 补充说明已移除（数据库中无该字段） -->
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- 浮动底部提交栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingTop="0dp"
+        android:paddingBottom="6dp"
+        android:background="@android:color/transparent"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btn_submit_application"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="48dp"
+            android:text="提交审核"
+            android:background="@drawable/btn_primary"
+            android:textColor="#FFFFFF"/>
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+

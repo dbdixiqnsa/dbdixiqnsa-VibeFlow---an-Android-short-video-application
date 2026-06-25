@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_bottom_sheet_top"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <TextView
+        android:id="@+id/dg_option_male"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center"
+        android:text="男"
+        android:textSize="18sp"
+        android:textColor="@color/gray_dark" />
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/grad_divider" />
+
+    <TextView
+        android:id="@+id/dg_option_female"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center"
+        android:text="女"
+        android:textSize="18sp"
+        android:textColor="@color/gray_dark" />
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/grad_divider" />
+
+    <TextView
+        android:id="@+id/dg_option_none"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center"
+        android:text="不展示"
+        android:textSize="18sp"
+        android:textColor="@color/gray_dark" />
+
+    <View android:layout_width="match_parent" android:layout_height="12dp" android:background="#F2F2F2" />
+
+    <TextView
+        android:id="@+id/dg_option_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center"
+        android:text="取消"
+        android:textSize="16sp"
+        android:textColor="@color/gray_light" />
+
+</LinearLayout>
+
+

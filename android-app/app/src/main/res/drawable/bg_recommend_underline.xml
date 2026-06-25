@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="12dp"
+    android:viewportWidth="20"
+    android:viewportHeight="12">
+
+    <!--
+        使用 path 绘制右下角的弧线装饰（仅描边，无填充），
+        strokeColor 使用项目粉色，strokeWidth 相对于 viewport 设为 3（视觉上约等于 3dp）。
+    -->
+    <path
+        android:pathData="M2,4 C7,8 13,8 18,4"
+        android:strokeColor="@color/tiktok_pink"
+        android:strokeWidth="3"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- 在右端增加一个短向上的小钩子，模拟示意图的上扬尾巴 -->
+    <path
+        android:pathData="M15.5,4 C16.5,2 17.2,1.2 18.8,0.4"
+        android:strokeColor="@color/tiktok_pink"
+        android:strokeWidth="3"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+</vector>

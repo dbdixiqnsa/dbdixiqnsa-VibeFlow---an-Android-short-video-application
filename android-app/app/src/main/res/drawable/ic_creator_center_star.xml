@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="60dp"
+    android:viewportWidth="60"
+    android:viewportHeight="60">
+    <!-- 中央星星图标 -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M30,5L35,22L53,22L39,34L44,52L30,42L16,52L21,34L7,22L25,22Z" />
+    <path
+        android:fillColor="#FFAA00"
+        android:pathData="M30,12L33,22L44,22L35,29L38,40L30,33L22,40L25,29L16,22L27,22Z" />
+</vector>

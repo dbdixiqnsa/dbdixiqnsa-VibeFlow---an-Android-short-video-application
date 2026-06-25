@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <!-- 订单为空状态图标 -->
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M896,256H128c-35.2,0 -64,28.8 -64,64v384c0,35.2 28.8,64 64,64h768c35.2,0 64,-28.8 64,-64V320C960,284.8 931.2,256 896,256z"/>
+    <path
+        android:fillColor="#F5F5F5"
+        android:pathData="M896,256H128c-35.2,0 -64,28.8 -64,64v384c0,35.2 28.8,64 64,64h768c35.2,0 64,-28.8 64,-64V320C960,284.8 931.2,256 896,256z M160,352h704v320H160V352z"/>
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M384,448h256v32H384z"/>
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M384,512h192v32H384z"/>
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M384,576h224v32H384z"/>
+    <path
+        android:fillColor="#CCCCCC"
+        android:pathData="M704,480m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0"/>
+    <path
+        android:fillColor="#CCCCCC"
+        android:pathData="M320,544m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0"/>
+    <path
+        android:fillColor="#CCCCCC"
+        android:pathData="M576,608m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0"/>
+</vector>

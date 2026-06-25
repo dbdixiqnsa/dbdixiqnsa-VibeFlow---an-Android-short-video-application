@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 创作者中心图标 - 星星与创意 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,2L14.4,8.4L21,9.2L16,14L17.2,21L12,17.5L6.8,21L8,14L3,9.2L9.6,8.4L12,2Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,6L13.5,10.5L18,11L14.5,14L15.5,18.5L12,15.5L8.5,18.5L9.5,14L6,11L10.5,10.5L12,6Z"
+        android:strokeWidth="0.5"
+        android:strokeColor="#FFD700" />
+</vector>

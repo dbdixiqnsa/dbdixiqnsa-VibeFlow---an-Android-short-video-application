@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp">
+
+    <!-- 推荐角标 - 左上角（超出卡片边界） -->
+    <TextView
+        android:id="@+id/tvRecommendTag"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="推荐"
+        android:textColor="#ffffff"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:background="@drawable/bg_tag_recommend"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
+        android:elevation="6dp"
+        android:visibility="gone"
+        android:layout_gravity="start|top"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:translationZ="6dp" />
+
+    <LinearLayout
+        android:id="@+id/couponCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_coupon_selectable"
+        android:gravity="center_vertical">
+
+        <!-- 左侧优惠金额区域 -->
+        <LinearLayout
+            android:id="@+id/leftSection"
+            android:layout_width="88dp"
+            android:layout_height="wrap_content"
+            android:minHeight="96dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_coupon_left"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
+            android:paddingEnd="6dp">
+
+            <!-- 优惠金额 -->
+            <TextView
+                android:id="@+id/tvDiscountAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="¥24"
+                android:textColor="#ffffff"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <!-- 优惠描述 -->
+            <TextView
+                android:id="@+id/tvDiscountType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="满减券"
+                android:textColor="#ffffff"
+                android:textSize="10sp"
+                android:alpha="0.9"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- 右侧信息区域 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="14dp">
+
+            <!-- 优惠券名称 -->
+            <TextView
+                android:id="@+id/tvCouponName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="新用户专享24元优惠券"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <!-- 使用条件和最大折扣（同一行，不同颜色） -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="6dp">
+
+                <!-- 使用条件 -->
+                <TextView
+                    android:id="@+id/tvThreshold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="满24元可用"
+                    android:textColor="#666666"
+                    android:textSize="12sp" />
+
+                <!-- 最大折扣金额（仅折扣券显示，保持红色） -->
+                <TextView
+                    android:id="@+id/tvMaxDiscount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="最高抵20元"
+                    android:textColor="#FF4757"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 有效期 -->
+            <TextView
+                android:id="@+id/tvExpireDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="永久有效"
+                android:textColor="#999999"
+                android:textSize="11sp"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- 选择指示器 -->
+        <ImageView
+            android:id="@+id/ivSelected"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/checkbox_circle_unchecked"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="选择状态" />
+
+    </LinearLayout>
+
+</FrameLayout>

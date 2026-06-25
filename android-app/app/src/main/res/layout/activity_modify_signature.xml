@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:padding="16dp">
+
+    <!-- 标题栏 -->
+    <TextView
+        android:id="@+id/btnBackModifySignature"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:text="取消"
+        android:textColor="@color/white"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/tvModifyTitleSignature"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="24dp"
+        android:text="修改简介"
+        android:textColor="@color/white"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/btnSaveModifySignature"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:text="保存"
+        android:textColor="@color/tiktok_pink"
+        android:textSize="16sp" />
+
+    <!-- 我的简介 标签 与 计数 -->
+    <LinearLayout
+        android:id="@+id/labelRowSignature"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvModifyTitleSignature"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="我的简介"
+            android:textColor="@color/gray_light"
+            android:textSize="14sp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvSignatureCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0/150"
+            android:textColor="@color/gray_light"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+    <!-- 多行输入框和清除按钮容器：输入框高度随内容扩展，文本顶置，清除按钮固定在右上角 -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/labelRowSignature"
+        android:layout_marginTop="8dp">
+
+        <EditText
+            android:id="@+id/etSignatureModify"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_input"
+            android:paddingLeft="12dp"
+            android:paddingRight="56dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:hint="介绍喜好、个性或@你的亲友。"
+            android:inputType="textMultiLine"
+            android:gravity="top|start"
+            android:scrollbars="vertical"
+            android:minLines="3"
+            android:maxLines="6"
+            android:maxLength="150" />
+
+    <!-- 清除按钮固定在输入框右上角 -->
+    <TextView
+        android:id="@+id/btnClearSignature"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_circle_button"
+        android:gravity="center"
+        android:text="✕"
+        android:textColor="@color/gray_light"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    </RelativeLayout>
+
+    <!-- 敏感词警告提示 -->
+    <TextView
+        android:id="@+id/tvWarningSignature"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/labelRowSignature"
+        android:layout_marginTop="60dp"
+        android:gravity="center"
+        android:text="内容存在敏感词，请更换红色文本"
+        android:textColor="#FF4D4D"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <!-- 进度覆盖层：保存时显示 -->
+    <FrameLayout
+        android:id="@+id/progressOverlaySignature"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:background="#66000000">
+
+        <ProgressBar
+            android:id="@+id/progressSavingSignature"
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/tiktok_pink" />
+
+    </FrameLayout>
+
+</RelativeLayout>
+
+

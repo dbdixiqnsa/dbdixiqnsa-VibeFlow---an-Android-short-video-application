@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="32dp">
+
+            <TextView
+                android:id="@+id/btnCloseRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="-8dp"
+                android:layout_gravity="start|center_vertical"
+                android:drawableStart="@drawable/ic_arrow_back_black_24dp"
+                android:textColor="#222222"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="注册新账号"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#222222" />
+
+            <TextView
+                android:id="@+id/tvHelpRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|center_vertical"
+                android:text="帮助"
+                android:textSize="16sp"
+                android:textColor="#222222" />
+
+        </FrameLayout>
+
+        <!-- 注册表单 -->
+
+            <!-- 账号输入 -->
+            <EditText
+                android:id="@+id/etUsernameRegister"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:hint="请输入用户名"
+                android:inputType="text"
+                android:textSize="16sp"
+                android:textColor="@android:color/black"
+                android:background="@drawable/edit_text_border"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp"
+                android:maxLength="20" />
+
+            <!-- 密码输入 -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <EditText
+                    android:id="@+id/etPasswordRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="请输入密码（至少6位）"
+                    android:inputType="textPassword"
+                    android:textSize="16sp"
+                    android:textColor="@android:color/black"
+                    android:background="@drawable/edit_text_border"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="50dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:maxLength="32" />
+
+                <ImageView
+                    android:id="@+id/ivPasswordToggle"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="16dp"
+                    android:src="@drawable/ic_visibility_off"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="切换密码可见性" />
+
+            </FrameLayout>
+
+            <!-- 确认密码 -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <EditText
+                    android:id="@+id/etConfirmPasswordRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="请再次输入密码"
+                    android:inputType="textPassword"
+                    android:textSize="16sp"
+                    android:textColor="@android:color/black"
+                    android:background="@drawable/edit_text_border"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="50dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:maxLength="32" />
+
+                <ImageView
+                    android:id="@+id/ivConfirmPasswordToggle"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="16dp"
+                    android:src="@drawable/ic_visibility_off"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="切换密码可见性" />
+
+            </FrameLayout>
+
+            <!-- 邮箱输入（可选） -->
+            <EditText
+                android:id="@+id/etEmailRegister"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="请输入邮箱（可用于找回密码，可选）"
+                android:inputType="textEmailAddress"
+                android:textSize="16sp"
+                android:textColor="@android:color/black"
+                android:background="@drawable/edit_text_border"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp" />
+
+            <!-- 手机号输入 -->
+            <EditText
+                android:id="@+id/etPhoneRegister"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="请输入手机号"
+                android:inputType="phone"
+                android:textSize="16sp"
+                android:textColor="@android:color/black"
+                android:background="@drawable/edit_text_border"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp" />
+
+            <!-- 验证码输入 -->
+            <LinearLayout
+                android:id="@+id/verificationCodeContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <EditText
+                    android:id="@+id/etVerificationCodeRegister"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="请输入验证码"
+                    android:inputType="number"
+                    android:textSize="16sp"
+                    android:textColor="@android:color/black"
+                    android:background="@drawable/edit_text_border"
+                    android:padding="16dp"
+                    android:layout_marginEnd="8dp"
+                    android:maxLength="6" />
+
+                <TextView
+                    android:id="@+id/btnSendCodeRegister"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="获取验证码"
+                    android:textSize="14sp"
+                    android:textColor="#666666"
+                    android:background="@drawable/button_verification_code_simple"
+                    android:minWidth="100dp"
+                    android:padding="12dp"
+                    android:layout_gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- 验证码显示区域 -->
+            <LinearLayout
+                android:id="@+id/verificationCodeDisplayContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone"
+                android:background="@drawable/verification_code_display_background"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="验证码已发送："
+                    android:textSize="14sp"
+                    android:textColor="#666666"
+                    android:layout_marginBottom="4dp" />
+
+                <TextView
+                    android:id="@+id/tvVerificationCodeDisplay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#FF5722" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="请在验证码输入框中输入上方数字"
+                    android:textSize="12sp"
+                    android:textColor="#999999"
+                    android:layout_marginTop="4dp" />
+
+            </LinearLayout>
+
+            <!-- 注册按钮 -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp">
+
+                <Button
+                    android:id="@+id/btnRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="注册"
+                    android:textSize="16sp"
+                    android:backgroundTint="#FF2D55"
+                    android:textColor="@android:color/white" />
+
+                <!-- Loading progress indicator -->
+                <ProgressBar
+                    android:id="@+id/loadingProgressRegister"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone"
+                    android:indeterminateTint="@android:color/white"
+                    android:indeterminateTintMode="src_in" />
+
+            </FrameLayout>
+
+        <!-- 协议同意 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="12dp">
+
+            <FrameLayout
+                android:id="@+id/cbAgreeRegisterContainer"
+                android:layout_width="33dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center_vertical"
+                android:background="@android:color/transparent">
+
+                <com.tiktok.android_app.CustomCheckBox
+                    android:id="@+id/cbAgreeRegister"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:background="@null"
+                    android:foreground="@null" />
+
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvAgreeTextRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="已阅读并同意 用户协议 和 隐私政策"
+                android:textSize="13sp"
+                android:textColor="#333333"
+                android:layout_marginStart="2dp" />
+
+        </LinearLayout>
+
+        <!-- 已有账号登录 -->
+        <TextView
+            android:id="@+id/tvGoToLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="已有账号？立即登录"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:background="@drawable/button_verification_code_simple"
+            android:padding="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="36dp" />
+
+    </LinearLayout>
+
+</ScrollView>

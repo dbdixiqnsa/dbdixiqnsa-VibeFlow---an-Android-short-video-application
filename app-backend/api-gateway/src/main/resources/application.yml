@@ -1,0 +1,149 @@
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    active: docker
+  # 强制使用 Reactive (WebFlux) 模式，避免 classpath 中的 Spring MVC 导致与 Gateway 冲突
+  main:
+    web-application-type: reactive
+  # 强制使用 UTF-8 编码
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+      force-request: true
+      force-response: true
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+    gateway:
+      routes:
+        - id: route_message_page_to_interact
+          uri: http://interact-service:8083
+          predicates:
+            - Path=/api/v1/message-page/**
+          filters:
+            - AddRequestHeader=X-Internal-Token, ${INTERNAL_API_TOKEN:your_internal_token_here}
+        - id: route_user_follow_to_interact
+          uri: http://interact-service:8083
+          predicates:
+            - Path=/api/v1/users/*/follow
+          filters:
+            - AddRequestHeader=X-Internal-Token, ${INTERNAL_API_TOKEN:your_internal_token_here}
+        - id: route_user_following_to_interact
+          uri: http://interact-service:8083
+          predicates:
+            - Path=/api/v1/users/*/following
+          filters:
+            - AddRequestHeader=X-Internal-Token, ${INTERNAL_API_TOKEN:your_internal_token_here}
+        - id: route_user_followers_to_interact
+          uri: http://interact-service:8083
+          predicates:
+            - Path=/api/v1/users/*/followers
+          filters:
+            - AddRequestHeader=X-Internal-Token, ${INTERNAL_API_TOKEN:your_internal_token_here}
+        - id: route_user_mutual_follows_to_interact
+          uri: http://interact-service:8083
+          predicates:
+            - Path=/api/v1/users/*/mutual-follows
+          filters:
+            - AddRequestHeader=X-Internal-Token, ${INTERNAL_API_TOKEN:your_internal_token_here}
+        - id: route_user_related_users_to_interact
+          uri: http://interact-service:8083
+          predicates:
+            - Path=/api/v1/users/*/related-users
+          filters:
+            - AddRequestHeader=X-Internal-Token, ${INTERNAL_API_TOKEN:your_internal_token_here}
+        - id: route_messages_to_interact
+          uri: http://interact-service:8083
+          predicates:
+            - Path=/api/v1/messages/**
+          filters:
+            - AddRequestHeader=X-Internal-Token, ${INTERNAL_API_TOKEN:your_internal_token_here}
+        - id: route_shares_to_interact
+          uri: http://interact-service:8083
+          predicates:
+            - Path=/api/v1/shares/**
+          filters:
+            - AddRequestHeader=X-Internal-Token, ${INTERNAL_API_TOKEN:your_internal_token_here}
+        - id: route_chat_service
+          uri: http://chat-service:8084
+          predicates:
+            - Path=/api/v1/chat/**
+          filters:
+            - StripPrefix=2
+            - AddRequestHeader=X-Internal-Token, ${INTERNAL_API_TOKEN:your_internal_token_here}
+        - id: route_websocket_chat
+          uri: ws://chat-service:8084
+          predicates:
+            - Path=/api/v1/ws/chat/**
+          filters:
+            - StripPrefix=2
+        - id: route_user_service
+          uri: http://user-service:8081
+          predicates:
+            - Path=/api/v1/users/**
+        # 举报功能路由到user-service
+        - id: route_report_service
+          uri: http://user-service:8081
+          predicates:
+            - Path=/api/v1/reports/**
+        # 评论功能路由到recommend-service（放在 videos 路由之前以确保优先匹配）
+        - id: route_video_comments
+          uri: http://recommend-service:8085
+          predicates:
+            - Path=/api/v1/videos/{videoId}/comments
+        - id: route_video_service
+          uri: http://user-service:8081
+          predicates:
+            - Path=/api/v1/videos/**
+        - id: route_mall_service
+          uri: http://mall-service:8090
+          predicates:
+            - Path=/api/v1/mall/**
+        - id: route_ai_service
+          uri: http://ai-service:8092
+          predicates:
+            - Path=/api/v1/ai/**
+        - id: route_recommend_service
+          uri: http://recommend-service:8085
+          predicates:
+            - Path=/api/v1/recommend/**
+        - id: route_recommend_tags
+          uri: http://recommend-service:8085
+          predicates:
+            - Path=/api/v1/tags
+        - id: route_recommend_behavior
+          uri: http://recommend-service:8085
+          predicates:
+            - Path=/api/v1/behavior/**
+        - id: route_recommend_coldstart
+          uri: http://recommend-service:8085
+          predicates:
+            - Path=/api/v1/coldstart/**
+        - id: route_recommend_search
+          uri: http://recommend-service:8085
+          predicates:
+            - Path=/api/v1/search/**
+          filters:
+            - StripPrefix=0
+
+server:
+  port: 8080
+
+# enable discovery for gateway
+eureka:
+  client:
+    enabled: false
+
+# Actuator配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: when-authorized

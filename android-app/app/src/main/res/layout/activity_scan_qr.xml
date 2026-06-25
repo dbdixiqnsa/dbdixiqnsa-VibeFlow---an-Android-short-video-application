@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- 使用 zxing 提供的 DecoratedBarcodeView -->
+    <com.journeyapps.barcodescanner.DecoratedBarcodeView
+        android:id="@+id/dbv_scanner"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 覆盖层：点阵网格 + 扫描线 + 手电筒图标 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- 网格点状背景 -->
+        <com.tiktok.android_app.widget.GridOverlayView
+            android:id="@+id/gridOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- 对焦图标 -->
+        <ImageView
+            android:id="@+id/ivFocus"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:src="@drawable/ic_focus"
+            android:visibility="gone"
+            android:contentDescription="对焦" />
+
+        <!-- 自定义扫描线：结合垂直拖尾与水平半椭圆遮罩 -->
+        <com.tiktok.android_app.widget.ScanLineView
+            android:id="@+id/scanLine"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:visibility="visible" />
+
+        <!-- 右上角手电筒按钮 -->
+        <ImageView
+            android:id="@+id/ivTorch"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="48dp"
+            android:layout_gravity="end|top"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentEnd="true"
+            android:src="@drawable/ic_flashlight_off"
+            android:contentDescription="手电筒" />
+
+        <!-- 顶部关闭按钮 -->
+        <TextView
+            android:id="@+id/btnCloseScan"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:text="取消"
+            android:textColor="@android:color/white"
+            android:textSize="14sp" />
+
+        <!-- 加载动画 -->
+        <ProgressBar
+            android:id="@+id/progressLoading"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:indeterminateTint="@android:color/white" />
+
+    </FrameLayout>
+
+</RelativeLayout>
+

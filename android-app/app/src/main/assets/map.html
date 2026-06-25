@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>天地图选址</title>
+    <!-- OpenLayers CSS (本地文件) -->
+    <link rel="stylesheet" href="ol.css" type="text/css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            background-color: #f5f5f5;
+            position: relative;
+        }
+        .ol-layer {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        /* 定位按钮样式 */
+        #location-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            background: #fff;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #1890ff;
+        }
+        #location-btn:active {
+            background: #f0f0f0;
+        }
+        /* 加载提示样式 */
+        #loading-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 1001;
+            display: none;
+            pointer-events: none;
+        }
+        #loading-indicator.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <!-- 定位按钮 -->
+    <button id="location-btn" title="回到我的位置">
+        <svg viewBox="0 0 1024 1024" width="24" height="24">
+            <path d="M874.048 533.333C863.424 716.63 716.629 863.424 533.333 874.048v43.285a21.333 21.333 0 0 1-42.666 0v-43.285C307.37 863.424 160.576 716.629 149.952 533.333h-43.285a21.333 21.333 0 0 1 0-42.666h43.285c10.624-183.296 157.419-330.091 340.715-340.715v-43.285a21.333 21.333 0 0 1 42.666 0v43.285c183.296 10.624 330.091 157.419 340.715 340.715h42.816a21.333 21.333 0 1 1 0 42.666h-42.837z m-42.752 0H703.509a21.333 21.333 0 0 1 0-42.666h127.787c-10.517-159.744-138.24-287.446-297.963-297.963V320a21.333 21.333 0 0 1-42.666 0V192.704c-159.744 10.517-287.446 138.24-297.963 297.963H320a21.333 21.333 0 0 1 0 42.666H192.704c10.517 159.744 138.24 287.446 297.963 297.963V704a21.333 21.333 0 0 1 42.666 0v127.296c159.744-10.517 287.446-138.24 297.963-297.963zM512 554.667a42.667 42.667 0 1 1 0-85.334 42.667 42.667 0 0 1 0 85.334z" fill="#1890ff"></path>
+        </svg>
+    </button>
+    <!-- 加载提示 -->
+    <div id="loading-indicator">地图加载中...</div>
+
+    <!-- OpenLayers JS (本地文件) -->
+    <script src="ol.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        // 天地图密钥
+        var tiandituKey = '5a2581e9922fd40b61bae64edcf41193';
+
+        // 天地图服务器地址
+        var tiandituServer = 'https://t{s}.tianditu.gov.cn';
+
+        // 地图对象
+        var map = null;
+        var view = null;
+        var currentLocationLat = null;  // 保存当前定位纬度
+        var currentLocationLng = null;  // 保存当前定位经度
+
+        // 初始化地图
+        function initMap() {
+            // 检查ol对象
+            if (typeof ol === 'undefined') {
+                alert('OpenLayers加载失败！');
+                return;
+            }
+
+            // 创建地图视图，默认显示北京（会被自动定位覆盖）
+            view = new ol.View({
+                center: ol.proj.fromLonLat([116.3975, 39.9088]),
+                zoom: 18,
+                minZoom: 1,
+                maxZoom: 18  // 支持到街道级别
+            });
+
+            // 使用天地图在线API
+
+            // 创建天地图影像底图层（全部使用在线API）
+            var tileSource = new ol.source.XYZ({
+                url: 'https://t0.tianditu.gov.cn/DataServer?T=img_w&x={x}&y={y}&l={z}&tk=' + tiandituKey,
+                minZoom: 1,
+                maxZoom: 18,
+                crossOrigin: 'anonymous',
+                wrapX: false
+            });
+
+            var tiledLayer = new ol.layer.Tile({
+                source: tileSource,
+                opacity: 1
+            });
+
+            // 添加天地图标注层（显示街道名称）
+
+            var annotationSource = new ol.source.XYZ({
+                url: 'https://t0.tianditu.gov.cn/DataServer?T=cva_w&x={x}&y={y}&l={z}&tk=' + tiandituKey,
+                minZoom: 1,
+                maxZoom: 18,
+                crossOrigin: 'anonymous',
+                wrapX: false
+            });
+            
+            var roadLayer = new ol.layer.Tile({
+                source: annotationSource,
+                opacity: 1
+            });
+
+            // 创建地图
+            map = new ol.Map({
+                target: 'map',
+                layers: [tiledLayer, roadLayer],
+                view: view,
+                controls: [
+                    new ol.control.Zoom(),
+                    // 移除 Rotate 控件，因为天地图标注层文字会随地图旋转，无法保持正向
+                    // new ol.control.Rotate(),
+                    new ol.control.Attribution(),
+                    new ol.control.ScaleLine()
+                ]
+            });
+
+            // 禁用地图旋转（天地图标注层文字会随地图旋转，无法保持正向）
+            map.getView().setRotation(0);
+            
+            // 阻止用户手势旋转地图
+            var mapDiv = document.getElementById('map');
+            var touchStartX = 0;
+            var touchStartY = 0;
+            
+            mapDiv.addEventListener('touchstart', function(e) {
+                if (e.touches.length === 2) {
+                    // 双指触摸，阻止旋转
+                    e.preventDefault();
+                }
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: false });
+
+            // 监听地图渲染事件
+            map.on('error', function(evt) {
+            });
+
+            // 强制更新地图大小
+            setTimeout(function() {
+                map.updateSize();
+            }, 100);
+
+            // 通知Android地图已准备好
+            if (window.AndroidMapReady) {
+                try {
+                    AndroidMapReady.onMapReady();
+                } catch(e) {
+                }
+            }
+
+            // 延迟500ms后自动获取用户位置（等待 Android 接口准备好）
+            setTimeout(function() {
+                locateUserPosition();
+            }, 500);
+
+        }
+
+        // 自动定位到用户当前位置
+        function locateUserPosition() {
+            // 优先使用 Android 原生定位
+            if (window.AndroidLocation) {
+                try {
+                    AndroidLocation.getCurrentLocation();
+                    return;
+                } catch(e) {
+                    console.log('AndroidLocation 不可用，尝试浏览器定位');
+                }
+            }
+
+            // 使用浏览器 Geolocation API
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        var lat = position.coords.latitude;
+                        var lng = position.coords.longitude;
+                        // 保存当前位置
+                        currentLocationLat = lat;
+                        currentLocationLng = lng;
+                        flyToLocation(lat, lng);
+                    },
+                    function(error) {
+                        console.log('获取位置失败:', error.message);
+                        // 定位失败时留在北京
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 0
+                    }
+                );
+            }
+        }
+
+        // 飞到指定位置 - 优化加载体验
+        function flyToLocation(lat, lng) {
+            if (!map || !view) return;
+
+            var coordinate = ol.proj.fromLonLat([lng, lat]);
+
+            // 清除旧的标记层
+            map.getLayers().forEach(function(layer) {
+                if (layer.get('name') === 'locationLayer') {
+                    map.removeLayer(layer);
+                }
+            });
+
+            // 添加定位点
+            var locationStyle = new ol.style.Style({
+                image: new ol.style.Circle({
+                    radius: 8,
+                    fill: new ol.style.Fill({
+                        color: '#1890ff'
+                    }),
+                    stroke: new ol.style.Stroke({
+                        color: '#fff',
+                        width: 2
+                    })
+                })
+            });
+
+            var locationPoint = new ol.Feature({
+                geometry: new ol.geom.Point(coordinate)
+            });
+            locationPoint.setStyle(locationStyle);
+
+            var vectorLayer = new ol.layer.Vector({
+                name: 'locationLayer',
+                source: new ol.source.Vector({
+                    features: [locationPoint]
+                })
+            });
+            map.addLayer(vectorLayer);
+
+            // 显示加载提示
+            var loadingIndicator = document.getElementById('loading-indicator');
+            if (loadingIndicator) {
+                loadingIndicator.classList.add('show');
+            }
+
+            // 先快速移动到目标位置（不显示动画），让瓦片开始加载
+            view.animate({
+                center: coordinate,
+                zoom: 18,
+                duration: 0
+            }, function() {
+                // 动画完成后，隐藏加载提示
+                if (loadingIndicator) {
+                    loadingIndicator.classList.remove('show');
+                }
+                // 此时瓦片已经在后台加载了
+                // 再播放平滑的缩放动画
+                setTimeout(function() {
+                    view.animate({
+                        center: coordinate,
+                        zoom: 18,
+                        duration: 800,
+                        easing: ol.easing.easeOut
+                    });
+                }, 100);
+            });
+        }
+
+        // 更新位置
+        // autoCenter: 是否自动跳转到该位置（初始化定位时设为true，用户滑动后更新标记设为false）
+        function updateLocation(lat, lng, autoCenter) {
+
+            if (!map) {
+                return;
+            }
+
+            // 保存当前位置，供定位按钮使用
+            currentLocationLat = lat;
+            currentLocationLng = lng;
+
+            var coordinate = ol.proj.fromLonLat([lng, lat]);
+
+            // 清除旧的标记层
+            map.getLayers().forEach(function(layer) {
+                if (layer.get('name') === 'locationLayer') {
+                    map.removeLayer(layer);
+                }
+            });
+
+            // 创建定位点样式
+            var locationStyle = new ol.style.Style({
+                image: new ol.style.Circle({
+                    radius: 8,
+                    fill: new ol.style.Fill({
+                        color: '#1890ff'
+                    }),
+                    stroke: new ol.style.Stroke({
+                        color: '#fff',
+                        width: 2
+                    })
+                })
+            });
+
+            // 创建定位范围样式
+            var circleStyle = new ol.style.Style({
+                fill: new ol.style.Fill({
+                    color: 'rgba(24, 144, 255, 0.3)'
+                }),
+                stroke: new ol.style.Stroke({
+                    color: '#1890ff',
+                    width: 2
+                })
+            });
+
+            // 添加定位点
+            var locationPoint = new ol.Feature({
+                geometry: new ol.geom.Point(coordinate)
+            });
+            locationPoint.setStyle(locationStyle);
+
+            // 添加定位范围（50米）
+            var locationCircleFeature = new ol.Feature({
+                geometry: new ol.geom.Circle(coordinate, 30)
+            });
+            locationCircleFeature.setStyle(circleStyle);
+
+            // 创建矢量图层
+            var vectorLayer = new ol.layer.Vector({
+                name: 'locationLayer',
+                source: new ol.source.Vector({
+                    features: [locationPoint, locationCircleFeature]
+                })
+            });
+            map.addLayer(vectorLayer);
+
+            // 如果 autoCenter 为 true，则跳转到该位置
+            if (autoCenter === true) {
+                // 显示加载提示
+                var loadingIndicator = document.getElementById('loading-indicator');
+                if (loadingIndicator) {
+                    loadingIndicator.classList.add('show');
+                }
+
+                // 先快速移动到目标位置，让瓦片开始加载
+                view.animate({
+                    center: coordinate,
+                    zoom: 18,
+                    duration: 0
+                }, function() {
+                    // 动画完成后，隐藏加载提示
+                    if (loadingIndicator) {
+                        loadingIndicator.classList.remove('show');
+                    }
+                    // 再播放平滑的缩放动画
+                    setTimeout(function() {
+                        view.animate({
+                            center: coordinate,
+                            zoom: 18,
+                            duration: 800,
+                            easing: ol.easing.easeOut
+                        });
+                    }, 100);
+                });
+            }
+
+            // 通知 Android 已更新位置
+            if (window.OnLocationUpdated) {
+                try {
+                    OnLocationUpdated.onLocationUpdated(lat, lng);
+                } catch(e) {
+                }
+            }
+        }
+
+        // 添加POI标记
+        function addPoiMarker(lat, lng, title) {
+            if (!map) {
+                return;
+            }
+
+            // 清除旧的POI标记层
+            map.getLayers().forEach(function(layer) {
+                if (layer.get('name') === 'poiLayer') {
+                    map.removeLayer(layer);
+                }
+            });
+
+            var coordinate = ol.proj.fromLonLat([lng, lat]);
+
+            var poiStyle = new ol.style.Style({
+                image: new ol.style.Circle({
+                    radius: 12,
+                    fill: new ol.style.Fill({
+                        color: '#ff4d4f'
+                    }),
+                    stroke: new ol.style.Stroke({
+                        color: '#fff',
+                        width: 3
+                    })
+                })
+            });
+
+            var poiMarker = new ol.Feature({
+                geometry: new ol.geom.Point(coordinate)
+            });
+            poiMarker.setStyle(poiStyle);
+
+            var vectorLayer = new ol.layer.Vector({
+                name: 'poiLayer',
+                source: new ol.source.Vector({
+                    features: [poiMarker]
+                })
+            });
+            map.addLayer(vectorLayer);
+        }
+
+        // 定位按钮点击事件 - 跳转到定位位置
+        document.getElementById('location-btn').addEventListener('click', function() {
+            if (!map || !view) return;
+
+            // 检查搜索框是否为空
+            var isSearchBoxEmpty = true;
+            if (window.AndroidMapReady && typeof AndroidMapReady.isSearchBoxEmpty === 'function') {
+                try {
+                    isSearchBoxEmpty = AndroidMapReady.isSearchBoxEmpty();
+                } catch (e) {
+                    console.log('获取搜索框状态失败:', e);
+                }
+            }
+
+            // 如果搜索框为空，请求新的GPS定位
+            if (isSearchBoxEmpty) {
+                console.log('搜索框为空，请求新的GPS定位');
+                locateUserPosition();
+                return;
+            }
+
+            // 搜索框不为空时，也优先请求新的GPS定位
+            console.log('搜索框不为空，但仍请求新的GPS定位');
+            locateUserPosition();
+        });
+
+        // 页面加载完成后初始化
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMap);
+        } else {
+            initMap();
+        }
+
+        // Android 原生定位回调方法
+        function onLocationReceived(lat, lng) {
+            // 保存当前位置
+            currentLocationLat = lat;
+            currentLocationLng = lng;
+            flyToLocation(lat, lng);
+
+            // 第一次定位成功后，获取附近POI
+            if (!hasSearched) {
+                fetchPoiNearby(lat, lng);
+            }
+        }
+
+        // 是否已经搜索过
+        var hasSearched = false;
+        var tencentMapKey = '5a2581e9922fd40b61bae64edcf41193';  // 腾讯地图API Key
+
+        // Android 调用的搜索方法
+        function searchFromAndroid(keyword) {
+            if (keyword && keyword.trim()) {
+                searchLocation(keyword.trim());
+            }
+        }
+
+        // Android端调用此方法来处理搜索结果
+        function onSearchResult(lat, lng, title) {
+            console.log('onSearchResult received: lat=' + lat + ', lng=' + lng + ', title=' + title);
+            if (lat !== null && lng !== null) {
+                // 更新当前位置
+                currentLocationLat = lat;
+                currentLocationLng = lng;
+
+                // 清除所有之前的标记层（定位层和POI层）
+                clearAllMarkerLayers();
+
+                // 在搜索位置添加红色POI标记
+                addPoiMarker(lat, lng, title || '搜索位置');
+
+                // 飞到搜索位置（不带标记，只移动地图）
+                flyToLocationWithoutMarker(lat, lng);
+
+                // 通知Android搜索完成，可以获取附近POI
+                if (window.OnSearchCompleted) {
+                    try {
+                        OnSearchCompleted.onSearchCompleted(lat, lng);
+                    } catch (e) {
+                        console.error('通知Android搜索失败:', e);
+                    }
+                }
+            } else {
+                // 未找到地址，通知Android
+                if (window.OnSearchCompleted) {
+                    try {
+                        OnSearchCompleted.onSearchCompleted(null, null);
+                    } catch (e) {}
+                }
+            }
+        }
+
+        // 清除所有标记层
+        function clearAllMarkerLayers() {
+            if (!map) return;
+            var layersToRemove = [];
+            map.getLayers().forEach(function(layer) {
+                var name = layer.get('name');
+                if (name === 'locationLayer' || name === 'poiLayer') {
+                    layersToRemove.push(layer);
+                }
+            });
+            layersToRemove.forEach(function(layer) {
+                map.removeLayer(layer);
+            });
+        }
+
+        // 飞到指定位置（不带标记）
+        function flyToLocationWithoutMarker(lat, lng) {
+            if (!map || !view) return;
+
+            var coordinate = ol.proj.fromLonLat([lng, lat]);
+
+            // 显示加载提示
+            var loadingIndicator = document.getElementById('loading-indicator');
+            if (loadingIndicator) {
+                loadingIndicator.classList.add('show');
+            }
+
+            // 先快速移动到目标位置，让瓦片开始加载
+            view.animate({
+                center: coordinate,
+                zoom: 18,
+                duration: 0
+            }, function() {
+                // 动画完成后，隐藏加载提示
+                if (loadingIndicator) {
+                    loadingIndicator.classList.remove('show');
+                }
+                // 再播放平滑的缩放动画
+                setTimeout(function() {
+                    view.animate({
+                        center: coordinate,
+                        zoom: 18,
+                        duration: 800,
+                        easing: ol.easing.easeOut
+                    });
+                }, 100);
+            });
+        }
+    </script>
+</body>
+</html>

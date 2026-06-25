@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/region_selected_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="未选择地区"
+        android:textSize="16sp"
+        android:padding="8dp" />
+
+    <Button
+        android:id="@+id/region_launch_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="选择地区" />
+
+</LinearLayout>
+

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/toast_container"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/toast_padding"
+    android:minWidth="@dimen/toast_min_width"
+    android:maxWidth="@dimen/toast_max_width"
+    android:orientation="horizontal"
+    android:padding="@dimen/toast_padding"
+    android:elevation="8dp">
+
+    <ImageView
+        android:id="@+id/toast_icon"
+        android:layout_width="@dimen/toast_icon_large_size"
+        android:layout_height="@dimen/toast_icon_large_size"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="@dimen/toast_icon_margin"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/toast_message"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_gravity="center_vertical"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/toast_text_size"
+        android:textStyle="normal"
+        android:fontFamily="@font/douyin_sans_bold"
+        android:lineSpacingExtra="2dp"
+        android:maxLines="3"
+        android:ellipsize="end" />
+
+</LinearLayout>

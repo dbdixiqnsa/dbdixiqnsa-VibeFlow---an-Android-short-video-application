@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- 优惠券图标背景 -->
+    <path
+        android:fillColor="#FFE5E5E5"
+        android:pathData="M50,5C26.2,5 7,24.2 7,48s19.2,43 43,43s43,-19.2 43,-43S73.8,5 50,5z" />
+    <!-- 优惠券主体 -->
+    <path
+        android:fillColor="#FFCCCCCC"
+        android:pathData="M35,30h30c2.8,0 5,2.2 5,5v30c0,2.8 -2.2,5 -5,5H35c-2.8,0 -5,-2.2 -5,-5V35C30,32.2 32.2,30 35,30z" />
+    <!-- 左侧锯齿 -->
+    <path
+        android:fillColor="#FFAAAAAA"
+        android:pathData="M30,40l5,-5l5,5l-5,5z M30,50l5,-5l5,5l-5,5z M30,60l5,-5l5,5l-5,5z" />
+    <!-- 券面线条 -->
+    <path
+        android:fillColor="#FFB3B3B3"
+        android:pathData="M42,42h20M42,50h16M42,58h18"
+        android:strokeWidth="3"
+        android:strokeColor="#FFCCCCCC" />
+    <!-- 折扣符号 -->
+    <path
+        android:fillColor="#FF999999"
+        android:pathData="M48,46v12M44,50h8"
+        android:strokeWidth="2"
+        android:strokeColor="#FFAAAAAA" />
+</vector>

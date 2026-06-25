@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- 第一行骨架 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <!-- 左侧商品卡片 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/bg_section_card_light"
+            android:padding="12dp"
+            android:layout_marginEnd="8dp">
+
+            <!-- 商品图片占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="8dp" />
+
+            <!-- 商品标题占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="4dp" />
+
+            <!-- 商品价格占位 -->
+            <View
+                android:layout_width="60dp"
+                android:layout_height="16dp"
+                android:background="@color/gray_light" />
+        </LinearLayout>
+
+        <!-- 右侧商品卡片 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/bg_section_card_light"
+            android:padding="12dp"
+            android:layout_marginStart="8dp">
+
+            <!-- 商品图片占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="8dp" />
+
+            <!-- 商品标题占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="4dp" />
+
+            <!-- 商品价格占位 -->
+            <View
+                android:layout_width="60dp"
+                android:layout_height="16dp"
+                android:background="@color/gray_light" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 第二行骨架 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <!-- 左侧商品卡片 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/bg_section_card_light"
+            android:padding="12dp"
+            android:layout_marginEnd="8dp">
+
+            <!-- 商品图片占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="8dp" />
+
+            <!-- 商品标题占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="4dp" />
+
+            <!-- 商品价格占位 -->
+            <View
+                android:layout_width="60dp"
+                android:layout_height="16dp"
+                android:background="@color/gray_light" />
+        </LinearLayout>
+
+        <!-- 右侧商品卡片 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/bg_section_card_light"
+            android:padding="12dp"
+            android:layout_marginStart="8dp">
+
+            <!-- 商品图片占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="8dp" />
+
+            <!-- 商品标题占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="4dp" />
+
+            <!-- 商品价格占位 -->
+            <View
+                android:layout_width="60dp"
+                android:layout_height="16dp"
+                android:background="@color/gray_light" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 第三行骨架 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- 左侧商品卡片 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/bg_section_card_light"
+            android:padding="12dp"
+            android:layout_marginEnd="8dp">
+
+            <!-- 商品图片占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="8dp" />
+
+            <!-- 商品标题占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="4dp" />
+
+            <!-- 商品价格占位 -->
+            <View
+                android:layout_width="60dp"
+                android:layout_height="16dp"
+                android:background="@color/gray_light" />
+        </LinearLayout>
+
+        <!-- 右侧商品卡片 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/bg_section_card_light"
+            android:padding="12dp"
+            android:layout_marginStart="8dp">
+
+            <!-- 商品图片占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="8dp" />
+
+            <!-- 商品标题占位 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:background="@color/gray_light"
+                android:layout_marginBottom="4dp" />
+
+            <!-- 商品价格占位 -->
+            <View
+                android:layout_width="60dp"
+                android:layout_height="16dp"
+                android:background="@color/gray_light" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

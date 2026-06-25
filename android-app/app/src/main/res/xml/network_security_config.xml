@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">picsum.photos</domain>
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">YOUR_SERVER_IP</domain>
+        <domain includeSubdomains="true">commondatastorage.googleapis.com</domain>
+        <domain includeSubdomains="true">gtv-videos-bucket</domain>
+        <domain includeSubdomains="true">sample-videos.com</domain>
+        <domain includeSubdomains="true">www.learningcontainer.com</domain>
+        <domain includeSubdomains="true">via.placeholder.com</domain>
+        <domain includeSubdomains="true">storage.googleapis.com</domain>
+        <domain includeSubdomains="true">firebasestorage.googleapis.com</domain>
+        <domain includeSubdomains="true">10010.com</domain>
+        <domain includeSubdomains="true">s90020407x.goho.co</domain>
+        <!-- 腾讯地图 API 域名 -->
+        <domain includeSubdomains="true">apis.map.qq.com</domain>
+        <domain includeSubdomains="true">map.qq.com</domain>
+    </domain-config>
+    
+    <!-- 允许所有域名的明文流量（仅用于开发） -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

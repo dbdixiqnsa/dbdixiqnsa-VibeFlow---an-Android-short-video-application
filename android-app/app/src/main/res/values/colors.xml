@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="like_red">#FF0051</color>
+    <color name="follow_blue">#007AFF</color>
+    <color name="followed_gray">#666666</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- 添加Android默认主题颜色 -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    
+    <!-- 抖音风格颜色 -->
+    <color name="red">#FFFF4444</color>
+    <color name="green">#FF4CAF50</color>
+    <color name="blue">#FF2196F3</color>
+    <color name="gray">#FF757575</color>
+    <color name="gray_light">#FF999999</color>
+    <color name="divider_color">#33FFFFFF</color>
+
+    <!-- 底部导航栏颜色 -->
+    <color name="bottom_nav_selected">#FFFFFFFF</color>
+    <color name="bottom_nav_unselected">#FF999999</color>
+    <color name="bottom_nav_background">#FF262626</color>
+    
+    <!-- 新增颜色 -->
+    <color name="light_gray">#FFF5F5F5</color>
+    
+    <!-- 抖音启动背景色 -->
+    <color name="tiktok_dark_gray">#FF1A1A1A</color>
+    
+    <!-- 评论区相关颜色 -->
+    <color name="text_primary">#FF333333</color>
+    <color name="text_hint">#FF999999</color>
+    <color name="divider">#FFE0E0E0</color>
+    <color name="background_light">#FFF8F8F8</color>
+    <color name="comment_sheet_background">#FFFFFFFF</color>
+    <color name="comment_search_keyword">#FF2196F3</color>
+    <color name="comment_search_icon">#FFF96B44</color>
+    <color name="comment_input_bg">#FFF3F4F6</color>
+
+    <!-- 消息相关颜色 -->
+    <color name="message_system_bg">#FFF0F0F0</color>
+    <color name="message_system_border">#FFE0E0E0</color>
+    
+    <!-- 进度条相关颜色 -->
+    <color name="gray_dark">#FF333333</color>
+
+    <!-- 新增页面背景色 -->
+    <color name="tiktok_page_bg">#0F0F0F</color>
+    <color name="tiktok_card_bg">#1C1C1E</color>
+    <color name="tiktok_chip_bg">#262629</color>
+    <color name="tiktok_chip_text">#B3B3B3</color>
+    <color name="tiktok_pink">#FF0050</color>
+    <color name="tiktok_cyan">#00F5D4</color>
+    <color name="tiktok_divider">#33282828</color>
+    <color name="favorite_default">#E6FFFFFF</color>
+    <color name="favorite_active">#FFD54F</color>
+    <!-- light-mode bottom nav -->
+    <color name="bottom_nav_background_light">#FFFFFFFF</color>
+    <color name="bottom_nav_selected_light">#FF333333</color>
+    <color name="bottom_nav_unselected_light">#FF999999</color>
+
+    <!-- 底部导航栏状态颜色列表 -->
+    <!-- 顶部导航栏文字颜色 -->
+    <!-- 聊天页面专用颜色 -->
+    <color name="chat_bg">#FF161616</color> <!-- 与设计图一致的深灰色 -->
+    <!-- 按钮 pill 背景 -->
+    <color name="chat_input_bg">#FF232323</color> <!-- 底部输入框背景 -->
+    <!-- 提示横幅透明背景（深色页面） -->
+    <color name="white_toast_bg">#99000000</color> <!-- 提示背景（白色页面，60%不透明） -->
+    <color name="delete_button_color">#FFFF4C6B</color> <!-- 删除按钮颜色 -->
+    <color name="chat_divider">#FF2A2A2A</color> <!-- 聊天页面顶部标题栏与聊天区域之间的分界线 -->
+
+    <!-- 退款页面颜色 -->
+    <color name="text_gray">#FF999999</color>
+
+    <!-- 分享功能颜色 -->
+    <color name="text_secondary">#FF8A8A8A</color>
+    <color name="text_mutual_follow">#FF25F0EF</color>
+
+    <!-- AI聊天页面卡片背景色 -->
+    <color name="ai_card_bg">#FF181818</color>
+
+    <!-- AI卡片科技感边框和蒙版颜色 -->
+    <color name="ai_card_tech_border">#4000D4FF</color>
+    <color name="ai_card_tech_overlay">#2000D4FF</color>
+
+    <!-- 优惠券大厅浅色页面 -->
+    <color name="coupon_hall_bg">#FFF5F5F5</color>
+    <color name="coupon_hall_card_bg">#FFFFFFFF</color>
+    <color name="coupon_hall_header_start">#FFFF6B6B</color>
+    <color name="coupon_hall_header_end">#FFFF4757</color>
+    <color name="coupon_hall_primary">#FFFF4757</color>
+    <color name="coupon_hall_tag_bg">#FFFFEAEA</color>
+    <color name="coupon_hall_text_secondary">#FF999999</color>
+    <color name="coupon_hall_divider">#FFEEEEEE</color>
+    <color name="coupon_hall_disabled">#FFCCCCCC</color>
+</resources>

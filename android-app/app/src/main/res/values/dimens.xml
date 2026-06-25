@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="comment_sheet_corner_radius">24dp</dimen>
+
+    <!-- Toast相关尺寸 -->
+    <dimen name="toast_corner_radius">12dp</dimen>
+    <dimen name="toast_padding">12dp</dimen>
+    <dimen name="toast_icon_margin">12dp</dimen>
+    <dimen name="toast_text_size">14sp</dimen>
+    <dimen name="toast_icon_large_size">36dp</dimen>
+    <!-- 负值，用于让图标延伸到容器内边距，消除图标与顶部/底部的间隙 -->
+    <dimen name="toast_min_width">200dp</dimen>
+    <dimen name="toast_max_width">300dp</dimen>
+    <!-- 商城分类标签文字统一尺寸 -->
+</resources>
+

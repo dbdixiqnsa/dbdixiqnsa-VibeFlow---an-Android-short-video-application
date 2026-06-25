@@ -1,0 +1,158 @@
+server:
+  port: 8092
+
+spring:
+  application:
+    name: ai-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  main:
+    allow-bean-definition-overriding: true
+  # 使用 mall 数据库
+  datasource:
+    url: ${MALL_DATASOURCE_URL:jdbc:mysql://localhost:3306/tiktok_db?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC}
+    username: ${MALL_DATASOURCE_USERNAME:your_db_username}
+    password: ${MALL_DATASOURCE_PASSWORD:your_db_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  cloud:
+    nacos:
+      config:
+        import-check:
+          enabled: false
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+
+# Mall Service URL for function calling
+mall:
+  service:
+    url: ${MALL_SERVICE_URL:http://localhost:8090}
+
+# Elasticsearch Configuration
+elasticsearch:
+  host: ${ELASTICSEARCH_HOST:localhost}
+  port: ${ELASTICSEARCH_PORT:9200}
+  username: ${ELASTICSEARCH_USERNAME:}
+  password: ${ELASTICSEARCH_PASSWORD:}
+  index: ${ELASTICSEARCH_INDEX:tiktok_products}
+  enabled: ${ELASTICSEARCH_ENABLED:true}
+
+# Spring AI Configuration
+spring.ai:
+  openai:
+    api-key: ${OPENAI_API_KEY:your_api_key_here}
+    base-url: ${OPENAI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode}
+    chat:
+      options:
+        model: ${OPENAI_MODEL:qwen3.6-plus}
+        # 启用并行工具调用，提高 function calling 成功率
+        enable-parallel-function-calling: true
+
+# Logging
+logging:
+  level:
+    com.tiktok.ai: debug
+    org.springframework.ai: debug
+    com.alibaba.nacos: debug
+    com.alibaba.cloud.nacos: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  health:
+    elasticsearch:
+      enabled: false
+
+---
+# Docker环境配置
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:mysql://mysql:3306/tiktok_db?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&useUnicode=true
+    username: root
+    password: nacos
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        namespace: ""
+        group: DEFAULT_GROUP
+        register-enabled: true
+        auto-register: true
+        port: 8092
+        naming-load-cache-at-start: false
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        namespace: ""
+        group: DEFAULT_GROUP
+        file-extension: yml
+
+# Mall Service URL for Docker
+mall:
+  service:
+    url: ${MALL_SERVICE_URL:http://mall-service:8090}
+
+# Elasticsearch Configuration for Docker
+elasticsearch:
+  host: ${ELASTICSEARCH_HOST:elasticsearch}
+  port: ${ELASTICSEARCH_PORT:9200}
+  index: ${ELASTICSEARCH_INDEX:tiktok_products}
+  enabled: ${ELASTICSEARCH_ENABLED:true}
+
+# Docker profile: 禁用邮件健康检查和ES健康检查（避免时序导致的误报）
+management:
+  health:
+    mail:
+      enabled: false
+    elasticsearch:
+      enabled: false
+
+logging:
+  level:
+    com.tiktok.ai: INFO
+
+---
+# 生产环境配置
+spring:
+  config:
+    activate:
+      on-profile: prod
+  cloud:
+    nacos:
+      discovery:
+        namespace: tiktok-prod
+      config:
+        namespace: tiktok-prod
+
+logging:
+  level:
+    com.tiktok.ai: INFO

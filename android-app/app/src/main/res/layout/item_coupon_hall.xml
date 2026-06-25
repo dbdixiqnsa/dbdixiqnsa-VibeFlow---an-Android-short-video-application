@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- 左侧红色区域 -->
+        <LinearLayout
+            android:id="@+id/leftSection"
+            android:layout_width="100dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_coupon_hall_left"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvDiscountAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="¥100"
+                android:textColor="@color/white"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDiscountDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="满减券"
+                android:textColor="#FFCCCC"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 右侧白色区域 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- 标题行 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvCouponName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="新人专享券"
+                    android:textColor="@color/black"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/tvCouponType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="满减券"
+                    android:textColor="#FF4757"
+                    android:textSize="11sp"
+                    android:background="@drawable/bg_tag_coupon_type"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp" />
+            </LinearLayout>
+
+            <!-- 门槛描述 -->
+            <TextView
+                android:id="@+id/tvThreshold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="满100元可用"
+                android:textColor="#666666"
+                android:textSize="12sp" />
+
+            <!-- 最大折扣金额（仅折扣券显示） -->
+            <TextView
+                android:id="@+id/tvMaxDiscount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="最高抵20元"
+                android:textColor="#FF4757"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+            <!-- 有效期 -->
+            <TextView
+                android:id="@+id/tvValidTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="有效期至 2024.12.31"
+                android:textColor="#999999"
+                android:textSize="11sp" />
+
+            <!-- 底部行：剩余数量 + 领取按钮 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    android:id="@+id/tvRemainingCount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="剩余 100 件"
+                    android:textColor="#FF4757"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/btnClaim"
+                    android:layout_width="72dp"
+                    android:layout_height="28dp"
+                    android:gravity="center"
+                    android:text="立即领取"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:background="@drawable/bg_btn_claim_coupon"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/tvClaimed"
+                    android:layout_width="72dp"
+                    android:layout_height="28dp"
+                    android:gravity="center"
+                    android:text="已领取"
+                    android:textColor="#CCCCCC"
+                    android:textSize="12sp"
+                    android:background="@drawable/bg_btn_claimed"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvSoldOut"
+                    android:layout_width="72dp"
+                    android:layout_height="28dp"
+                    android:gravity="center"
+                    android:text="已抢光"
+                    android:textColor="#CCCCCC"
+                    android:textSize="12sp"
+                    android:background="@drawable/bg_btn_sold_out"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

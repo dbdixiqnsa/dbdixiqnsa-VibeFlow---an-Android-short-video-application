@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- 渐变蓝色背景，顶部与整体更圆润 -->
+    <gradient
+        android:startColor="#1E9BFF"
+        android:centerColor="#0B82FF"
+        android:endColor="#0070E6"
+        android:angle="270"/>
+    <!-- 增大圆角以匹配设计稿效果 -->
+    <corners android:radius="20dp"/>
+    <!-- 保留内边距，避免子元素贴边 -->
+    <padding android:left="12dp" android:top="12dp" android:right="12dp" android:bottom="12dp"/>
+</shape>
+

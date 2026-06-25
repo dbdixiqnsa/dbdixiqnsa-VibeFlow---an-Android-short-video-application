@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginEnd="12dp">
+
+    <!-- 商品图片 -->
+    <ImageView
+        android:id="@+id/productImage"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="@drawable/bg_image_placeholder"
+        android:scaleType="centerCrop"
+        android:contentDescription="商品图片" />
+
+    <!-- 商品名称（单行） -->
+    <TextView
+        android:id="@+id/productName"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:text="商品名称"
+        android:textSize="12sp"
+        android:textColor="#FF333333" />
+
+    <!-- 规格和数量 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/productSpec"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="规格"
+            android:textSize="10sp"
+            android:textColor="#FF999999"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/productQty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="×1"
+            android:textSize="10sp"
+            android:textColor="#FF999999" />
+
+    </LinearLayout>
+
+    <!-- 商品价格 -->
+    <TextView
+        android:id="@+id/productPrice"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="¥0.00"
+        android:textSize="12sp"
+        android:textColor="#FF333333"
+        android:textStyle="bold" />
+
+    <!-- 发货状态（已发货、已送达等） -->
+    <TextView
+        android:id="@+id/productShippingStatus"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="1"
+        android:textSize="10sp"
+        android:textColor="@color/like_red"
+        android:visibility="gone"
+        android:background="@drawable/bg_refund_status_rounded"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:gravity="center"
+        android:text="已发货" />
+
+    <!-- 退款状态标签 -->
+    <TextView
+        android:id="@+id/productRefundStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="1"
+        android:textSize="10sp"
+        android:textColor="@color/like_red"
+        android:visibility="gone"
+        android:background="@drawable/bg_refund_status_rounded"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:gravity="center"
+        android:text="退款申请中" />
+
+</LinearLayout>

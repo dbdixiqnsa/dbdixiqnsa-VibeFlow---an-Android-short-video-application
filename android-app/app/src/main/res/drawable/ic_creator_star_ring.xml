@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- 外圈星星环绕 -->
+    <path
+        android:fillColor="#33FF0050"
+        android:pathData="M60,10L65,25L80,20L70,32L85,40L70,48L75,63L60,55L45,63L50,48L35,40L50,32L40,20L55,25Z" />
+    <path
+        android:fillColor="#3300F5D4"
+        android:pathData="M60,110L55,95L40,100L50,88L35,80L50,72L45,57L60,65L75,57L70,72L85,80L70,88L80,100L65,95Z" />
+    <path
+        android:fillColor="#33FFD700"
+        android:pathData="M10,60L25,55L20,40L32,50L40,35L48,50L63,45L55,60L63,75L48,70L40,85L32,70L20,80L25,65Z" />
+    <path
+        android:fillColor="#33FF4444"
+        android:pathData="M110,60L95,65L100,80L88,70L80,85L72,70L57,75L65,60L57,45L72,50L80,35L88,50L100,40L95,55Z" />
+</vector>

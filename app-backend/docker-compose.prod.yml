@@ -1,0 +1,216 @@
+version: '3.8'
+
+services:
+  # 用户服务 - 生产环境配置
+  user-service:
+    build:
+      context: ./user-service
+      dockerfile: Dockerfile
+    container_name: tiktok-user-service-prod
+    restart: always
+    ports:
+      - "${USER_SERVICE_PORT:-8081}:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_HOST=${DB_HOST}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - NACOS_SERVER_ADDR=${NACOS_SERVER_ADDR}
+      - JWT_SECRET=${JWT_SECRET}
+    networks:
+      - tiktok-prod-network
+    deploy:
+      replicas: ${USER_SERVICE_REPLICAS:-2}
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      timeout: 30s
+      retries: 10
+      interval: 30s
+      start_period: 40s
+
+  # 好友服务 - 生产环境配置
+  friend-service:
+    build:
+      context: ./friend-service
+      dockerfile: Dockerfile
+    container_name: tiktok-friend-service-prod
+    restart: always
+    ports:
+      - "${FRIEND_SERVICE_PORT:-8082}:8082"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_HOST=${DB_HOST}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - NACOS_SERVER_ADDR=${NACOS_SERVER_ADDR}
+    networks:
+      - tiktok-prod-network
+    deploy:
+      replicas: ${FRIEND_SERVICE_REPLICAS:-2}
+      resources:
+        limits:
+          cpus: '0.8'
+          memory: 800M
+        reservations:
+          cpus: '0.4'
+          memory: 400M
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/actuator/health"]
+      timeout: 30s
+      retries: 10
+      interval: 30s
+      start_period: 40s
+
+  # 互动服务 - 生产环境配置
+  interact-service:
+    build:
+      context: ./interact-service
+      dockerfile: Dockerfile
+    container_name: tiktok-interact-service-prod
+    restart: always
+    ports:
+      - "${INTERACT_SERVICE_PORT:-8083}:8083"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_HOST=${DB_HOST}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - NACOS_SERVER_ADDR=${NACOS_SERVER_ADDR}
+    networks:
+      - tiktok-prod-network
+    deploy:
+      replicas: ${INTERACT_SERVICE_REPLICAS:-2}
+      resources:
+        limits:
+          cpus: '0.8'
+          memory: 800M
+        reservations:
+          cpus: '0.4'
+          memory: 400M
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8083/actuator/health"]
+      timeout: 30s
+      retries: 10
+      interval: 30s
+      start_period: 40s
+
+  # 分享服务 - 生产环境配置
+  share-service:
+    build:
+      context: ./share-service
+      dockerfile: Dockerfile
+    container_name: tiktok-share-service-prod
+    restart: always
+    ports:
+      - "${SHARE_SERVICE_PORT:-8084}:8084"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_HOST=${DB_HOST}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - NACOS_SERVER_ADDR=${NACOS_SERVER_ADDR}
+    networks:
+      - tiktok-prod-network
+    deploy:
+      replicas: ${SHARE_SERVICE_REPLICAS:-2}
+      resources:
+        limits:
+          cpus: '0.8'
+          memory: 800M
+        reservations:
+          cpus: '0.4'
+          memory: 400M
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8084/actuator/health"]
+      timeout: 30s
+      retries: 10
+      interval: 30s
+      start_period: 40s
+
+  # API网关 - 生产环境配置
+  api-gateway:
+    image: tiktok/api-gateway:latest
+    container_name: tiktok-api-gateway-prod
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    networks:
+      - tiktok-prod-network
+    depends_on:
+      - user-service
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      timeout: 30s
+      retries: 10
+      interval: 30s
+      start_period: 40s
+
+  # Nginx负载均衡器
+  nginx:
+    image: nginx:alpine
+    container_name: tiktok-nginx-prod
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - nginx_logs:/var/log/nginx
+    networks:
+      - tiktok-prod-network
+    depends_on:
+      - api-gateway
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+
+networks:
+  tiktok-prod-network:
+    driver: overlay
+    attachable: true
+
+volumes:
+  nginx_logs:
+    driver: local

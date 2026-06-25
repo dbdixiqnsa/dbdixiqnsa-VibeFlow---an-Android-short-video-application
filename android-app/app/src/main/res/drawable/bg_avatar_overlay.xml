@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <!-- 更高透明度（更透明）：alpha 0x50 ≈ 31% 不透明 -> 更透明 -->
+    <solid android:color="#50000000" />
+</shape>
+
+

@@ -1,0 +1,176 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: chat-service
+  main:
+    allow-circular-references: true
+    allow-bean-definition-overriding: true
+  cloud:
+    nacos:
+      config:
+        import-check:
+          enabled: false
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3307}/tiktok_db?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:your_db_username}
+    password: ${DB_PASSWORD:your_db_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        use_sql_comments: true
+
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: 0
+    timeout: 2000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+# WebSocket配置
+websocket:
+  enabled: true
+  endpoint: /ws/chat
+  allowed-origins: "*"
+  heartbeat-interval: 30000  # 心跳间隔30秒
+
+# JWT配置
+jwt:
+  secret: tiktok--chat-jwt-secret-key-Lgy-1652855974
+  expiration: 86400  # 24小时
+
+# Redis缓存配置
+redis:
+  key:
+    prefix: tiktok:chat
+    expire:
+      online-status: 3600  # 在线状态1小时
+      message-cache: 7200  # 消息缓存2小时
+
+# 安全配置
+security:
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:8080
+    allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+    allowed-headers: "*"
+    allow-credentials: true
+
+# 日志配置
+logging:
+  level:
+    com.tiktok.chat: WARN
+    com.tiktok.common: WARN
+    org.springframework.security: WARN
+    org.springframework.web.socket: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 管理端点配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+---
+# 生产环境配置
+spring:
+  config:
+    activate:
+      on-profile: prod
+  cloud:
+    nacos:
+      discovery:
+        namespace: tiktok-prod
+      config:
+        namespace: tiktok-prod
+
+  datasource:
+    url: jdbc:mysql://prod-db-host:3306/tiktok_db?useSSL=true&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  redis:
+    host: ${REDIS_HOST:prod-redis-host}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD}
+
+logging:
+  level:
+    com.tiktok.chat: INFO
+    org.springframework.security: WARN
+---
+# Docker环境配置
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:mysql://mysql:3306/tiktok_db?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: nacos
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: 6379
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        namespace: ""  # 使用默认的public命名空间
+        group: DEFAULT_GROUP
+        register-enabled: true
+        auto-register: true
+        port: 8084
+        naming-load-cache-at-start: false
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        namespace: ""  # 使用默认的public命名空间
+        group: DEFAULT_GROUP
+        file-extension: yml
+
+logging:
+  level:
+    com.tiktok.chat: DEBUG

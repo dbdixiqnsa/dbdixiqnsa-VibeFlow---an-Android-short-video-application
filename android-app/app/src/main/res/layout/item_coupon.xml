@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_coupon_card"
+    android:elevation="2dp">
+
+    <!-- 左侧优惠金额区域 -->
+    <LinearLayout
+        android:id="@+id/leftSection"
+        android:layout_width="100dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/bg_coupon_left"
+        android:padding="12dp">
+
+        <!-- 优惠金额 -->
+        <TextView
+            android:id="@+id/tvDiscountAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¥24"
+            android:textColor="#ffffff"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- 优惠描述 -->
+        <TextView
+            android:id="@+id/tvDiscountType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="满减券"
+            android:textColor="#ffffff"
+            android:textSize="12sp"
+            android:alpha="0.9"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+    <!-- 右侧信息区域（用于叠加已使用/已过期遮罩） -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:minHeight="80dp">
+
+            <!-- 优惠券名称和状态 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- 优惠券名称 -->
+                <TextView
+                    android:id="@+id/tvCouponName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="新用户专享24元优惠券"
+                    android:textColor="#333333"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <!-- 冻结状态标签 -->
+                <TextView
+                    android:id="@+id/tvFrozenTag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="已冻结"
+                    android:textColor="#FF9500"
+                    android:textSize="11sp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="2dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_tag_frozen"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 使用条件和最大折扣（同一行显示） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="6dp">
+
+                <!-- 使用条件 -->
+                <TextView
+                    android:id="@+id/tvThreshold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="满24元可用"
+                    android:textColor="#666666"
+                    android:textSize="13sp" />
+
+                <!-- 分隔符 -->
+                <TextView
+                    android:id="@+id/tvSeparator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" "
+                    android:textColor="#666666"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+
+                <!-- 最大折扣金额（仅折扣券显示） -->
+                <TextView
+                    android:id="@+id/tvMaxDiscount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="最高抵20元"
+                    android:textColor="#FF4757"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- 有效期 -->
+            <TextView
+                android:id="@+id/tvExpireDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="有效期至：2026-12-31"
+                android:textColor="#999999"
+                android:textSize="12sp"
+                android:layout_marginTop="6dp" />
+
+            <!-- 状态标签 -->
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="未使用"
+                android:textColor="#2ed573"
+                android:textSize="12sp"
+                android:layout_marginTop="6dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- 使用/过期遮罩，覆盖右侧信息区域 -->
+        <FrameLayout
+            android:id="@+id/overlayStatus"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvOverlayText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="已使用"
+                android:textColor="#ffffff"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:padding="8dp"
+                android:background="#60000000"
+                android:rotation="-15" />
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>

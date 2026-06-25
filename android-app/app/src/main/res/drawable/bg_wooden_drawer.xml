@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 木纹背景 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#D4A574" />
+        </shape>
+    </item>
+    <!-- 木纹条纹效果 -->
+    <item android:top="0dp" android:bottom="200dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#C4956A"
+                android:centerColor="#D4A574"
+                android:endColor="#C4956A"
+                android:angle="90"
+                android:centerY="0.3" />
+        </shape>
+    </item>
+    <item android:top="6dp" android:bottom="194dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#E0B888"
+                android:centerColor="#D4A574"
+                android:endColor="#E0B888"
+                android:angle="90"
+                android:centerY="0.7" />
+        </shape>
+    </item>
+    <item android:top="12dp" android:bottom="188dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#C4956A" />
+        </shape>
+    </item>
+    <!-- 圆角 -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <solid android:color="#00000000" />
+        </shape>
+    </item>
+</layer-list>

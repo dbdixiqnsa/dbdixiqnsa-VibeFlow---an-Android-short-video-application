@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_white_rounded"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="12dp">
+
+    <!-- 订单头部：订单号和订单状态 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- 订单号 -->
+        <TextView
+            android:id="@+id/orderNumber"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="订单号："
+            android:textSize="12sp"
+            android:textColor="#FF999999" />
+
+        <!-- 订单状态 -->
+        <TextView
+            android:id="@+id/orderStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="待支付"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- 商品列表（可滑动） -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/orderProductContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+
+    </HorizontalScrollView>
+
+    <!-- 订单底部：总价和操作按钮 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- 左侧：合计金额和日期 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical">
+
+            <!-- 第一行：合计金额 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="合计："
+                    android:textSize="12sp"
+                    android:textColor="#FF333333" />
+
+                <TextView
+                    android:id="@+id/orderTotalPrice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="¥0.00"
+                    android:textSize="14sp"
+                    android:textColor="#FFFF4444"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/orderItemCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="(共1件)"
+                    android:textSize="12sp"
+                    android:textColor="#FF999999" />
+
+            </LinearLayout>
+
+            <!-- 第二行：日期和按钮 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- 下单时间 -->
+                <TextView
+                    android:id="@+id/orderTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="2024-01-01 12:00:00"
+                    android:textSize="12sp"
+                    android:textColor="#FF999999"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:visibility="gone" />
+
+                <!-- 剩余倒计时（待支付且未过期时显示） -->
+                <TextView
+                    android:id="@+id/orderCountdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="剩余 30:00"
+                    android:textSize="12sp"
+                    android:textColor="#FFFF4444"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 右侧操作按钮 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- 去支付按钮（待支付状态显示） -->
+            <TextView
+                android:id="@+id/orderPayBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:minWidth="56dp"
+                android:background="@drawable/bg_button_red"
+                android:gravity="center"
+                android:text="去支付"
+                android:textSize="12sp"
+                android:textColor="@color/white"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:visibility="gone" />
+
+            <!-- 去确认收货按钮（已送达状态显示，点击后进入详情页确认收货） -->
+            <TextView
+                android:id="@+id/orderConfirmBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:minWidth="68dp"
+                android:background="@drawable/bg_button_red"
+                android:gravity="center"
+                android:text="去确认收货"
+                android:textSize="12sp"
+                android:textColor="@color/white"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:layout_marginStart="6dp"
+                android:visibility="gone" />
+
+            <!-- 查看详情按钮 -->
+            <TextView
+                android:id="@+id/orderDetailBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:minWidth="56dp"
+                android:background="@drawable/bg_white_rounded_border"
+                android:gravity="center"
+                android:text="详情"
+                android:textSize="12sp"
+                android:textColor="#FF333333"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:layout_marginStart="6dp" />
+
+            <!-- 测试过期按钮（仅待支付状态显示，仅测试用）
+            <TextView
+                android:id="@+id/orderDebugExpireBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:minWidth="56dp"
+                android:background="@drawable/bg_button_orange"
+                android:gravity="center"
+                android:text="测试过期"
+                android:textSize="12sp"
+                android:textColor="@color/white"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:layout_marginStart="6dp"
+                android:visibility="gone" />
+            -->
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

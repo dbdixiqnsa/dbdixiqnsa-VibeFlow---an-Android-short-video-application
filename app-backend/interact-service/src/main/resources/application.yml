@@ -1,0 +1,127 @@
+spring:
+  application:
+    name: interact-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3307}/tiktok_db?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:your_db_username}
+    password: ${DB_PASSWORD:your_db_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+    consumer:
+      group-id: interact-service-retry
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 10000   # 增大读取超时，避免短暂延迟导致立即超时
+        loggerLevel: basic
+        retryer:
+          enabled: false     # 关闭 Feign 自动重试，避免多次重试拉长总延时
+          period: 100
+          maxPeriod: 1000
+          maxAttempts: 1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+# Ribbon or Spring Cloud LoadBalancer will use service registry to choose instances.
+# 若使用 Nacos 服务发现，Feign 可直接通过服务名调用 user-service（无需硬编码 URL）。
+server:
+  port: 8083
+
+# 内部 API 访问 token（用于服务间调用校验）
+internal:
+  api:
+    token: ${INTERNAL_API_TOKEN:your_internal_token_here}
+
+logging:
+  level:
+    com.tiktok.interact: DEBUG
+    com.tiktok.interact.controller.ShareController: DEBUG
+    root: INFO
+    org.springframework.security: WARN
+    com.alibaba.nacos.shaded.io.perfmark: ERROR
+    com.alibaba.nacos.shaded: WARN
+    org.springframework.cache: WARN
+    com.tiktok.interact.feign: WARN
+    # 关闭 Feign 和 LoadBalancer 的 DEBUG 日志，避免大量重试日志
+    org.springframework.cloud.openfeign: WARN
+    org.springframework.cloud.loadbalancer: WARN
+    org.springframework.cloud.netflix.ribbat: WARN
+    com.netflix.loadbalancer: WARN
+    feign: WARN
+    feign.slf4j: WARN
+
+---
+# Docker环境配置
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:mysql://mysql:3306/tiktok_db?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: nacos
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: 6379
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        namespace: ""  # 使用默认的public命名空间
+        group: DEFAULT_GROUP
+        register-enabled: true
+        # 移除硬编码IP，让Nacos自动检测
+        # ip: ${NACOS_DISCOVERY_IP}
+        auto-register: true
+        port: 8083
+        naming-load-cache-at-start: false
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        namespace: ""  # 使用默认的public命名空间
+        group: DEFAULT_GROUP
+        file-extension: yml
+
+# 内部 API 访问 token（用于服务间调用校验）
+internal:
+  api:
+    token: ${INTERNAL_API_TOKEN:your_internal_token_here}
+
+logging:
+  level:
+    com.tiktok.interact: DEBUG
+    com.tiktok.interact.controller.ShareController: DEBUG
+    org.springframework.cloud.openfeign: WARN
+    org.springframework.cloud.loadbalancer: WARN
+    com.netflix.loadbalancer: WARN
+    feign: WARN

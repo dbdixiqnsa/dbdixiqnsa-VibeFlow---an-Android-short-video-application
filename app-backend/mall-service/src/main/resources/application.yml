@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: mall-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        enabled: true
+  datasource:
+    url: ${MALL_DATASOURCE_URL:jdbc:mysql://127.0.0.1:3307/tiktok_db?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC}
+    username: ${MALL_DATASOURCE_USERNAME:your_db_username}
+    password: ${MALL_DATASOURCE_PASSWORD:your_db_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    timeout: 3000
+    pool:
+      max-active: 50
+      max-idle: 20
+      min-idle: 5
+
+# 阿里云 OSS 配置（请在生产环境通过 Nacos 或环境变量注入具体值）
+oss:
+  endpoint: ${OSS_ENDPOINT:oss-your-region.aliyuncs.com}
+  bucket-name: ${OSS_BUCKET:your_bucket_name}
+  access-key-id: ${OSS_ACCESS_KEY_ID:}
+  access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+
+server:
+  port: 8090
+
+# JWT配置
+jwt:
+  secret: ${JWT_SECRET:your_jwt_secret_key_here}
+  expiration: 86400000
+  header: Authorization
+  prefix: "Bearer "

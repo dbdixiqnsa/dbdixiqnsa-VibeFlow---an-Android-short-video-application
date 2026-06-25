@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light"
+    android:fitsSystemWindows="false"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+    <!-- 搜索栏 - 固定在顶部 -->
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/white"
+        app:contentInsetStart="0dp"
+        app:contentInsetStartWithNavigation="0dp"
+        android:paddingStart="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:gravity="center_vertical"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="44dp"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_search_box"
+                android:padding="6dp"
+                android:gravity="center_vertical">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    app:srcCompat="@drawable/ic_search"
+                    android:tint="@color/gray_light" />
+
+                <!-- 搜索输入框 -->
+                <EditText
+                    android:id="@+id/searchInput"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:background="@null"
+                    android:hint="搜索你想要的商品"
+                    android:textColor="@color/black"
+                    android:textColorHint="@color/gray_light"
+                    android:textSize="12sp"
+                    android:inputType="text"
+                    android:imeOptions="actionSearch"
+                    android:maxLines="1" />
+
+                <!-- 重置按钮（输入框有内容时显示） -->
+                <TextView
+                    android:id="@+id/btnReset"
+                    android:layout_width="wrap_content"
+                    android:minWidth="44dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="8dp"
+                    android:gravity="center"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:includeFontPadding="false"
+                    android:text="重置"
+                    android:textColor="@color/black"
+                    android:textSize="13sp"
+                    android:background="@drawable/bg_reset_button"
+                    android:visibility="gone" />
+
+                <!-- 搜索按钮（移入搜索框内部） -->
+                <TextView
+                    android:id="@+id/btnSearch"
+                    android:layout_width="wrap_content"
+                    android:minWidth="44dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="8dp"
+                    android:gravity="center"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:includeFontPadding="false"
+                    android:text="搜索"
+                    android:textColor="@color/white"
+                    android:textSize="13sp"
+                    android:background="@drawable/bg_search_button_primary"/>
+
+            </LinearLayout>
+
+            <!-- 购物车图标 - 在整体右侧 -->
+            <FrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:padding="6dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/iconCart"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:srcCompat="@drawable/ic_cart"
+                    android:tint="@color/black" />
+
+                <!-- 购物车红点 -->
+                <TextView
+                    android:id="@+id/cartBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="-2dp"
+                    android:layout_marginEnd="-4dp"
+                    android:background="@drawable/bg_cart_badge"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:paddingTop="1dp"
+                    android:paddingBottom="1dp"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    android:gravity="center" />
+            </FrameLayout>
+        </LinearLayout>
+    </androidx.appcompat.widget.Toolbar>
+
+    <!-- 粘性分类区容器 -->
+    <FrameLayout
+        android:id="@+id/stickyCategoryContainer"
+        android:layout_width="match_parent"
+        android:layout_height="49dp"
+        android:background="@color/white"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/categoryRowContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="0dp">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:foregroundGravity="center_vertical"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="0dp">
+
+                    <TextView
+                        android:id="@+id/tab_recommend"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="推荐"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:textSize="14sp" />
+
+                    <!-- 底部高亮条，靠右显示，模拟图中右侧高亮效果 -->
+                    <View
+                        android:layout_width="14dp"
+                        android:layout_height="10dp"
+                        android:layout_gravity="end|bottom"
+                        android:layout_marginEnd="0dp"
+                        android:layout_marginBottom="2dp"
+                        android:background="@drawable/bg_recommend_underline"
+                        android:visibility="visible" />
+
+                </FrameLayout>
+
+                <HorizontalScrollView
+                    android:id="@+id/otherCategoryScroll"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:overScrollMode="never"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="0dp"
+                    android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/otherCategoryContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <!-- 分类项保留原实现 -->
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 滚动内容区域 -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 功能区：一行五个入口 -->
+            <LinearLayout
+            android:id="@+id/quickEntryContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:clipToPadding="false"
+                android:paddingBottom="8dp"
+                android:background="@drawable/bg_quick_entry_rounded"
+                android:orientation="vertical"
+                android:animateLayoutChanges="true">
+
+                <!-- 内容承载区：一行显示五个入口 -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <GridLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:columnCount="5"
+                        android:rowCount="1"
+                        android:useDefaultMargins="true"
+                        android:alignmentMode="alignMargins">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_columnWeight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:id="@+id/iconOrders"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                app:srcCompat="@drawable/ic_orders"
+                                android:tint="@color/black"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="我的订单" android:textSize="11sp" android:textColor="@color/gray_light" android:paddingTop="4dp" android:textStyle="normal" android:fontFamily="sans-serif-light"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_columnWeight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:id="@+id/iconFollowBuy"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                app:srcCompat="@drawable/ic_follow_buy_new"
+                                android:tint="@color/black"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="跟榜买" android:textSize="11sp" android:textColor="@color/gray_light" android:paddingTop="4dp" android:textStyle="normal" android:fontFamily="sans-serif-light"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_columnWeight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <!-- AI 助手图标：不在 XML 中设置 src，由 MallFragment 用 Glide 加载 ai.gif 以支持动图 -->
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:id="@+id/iconAiAssistant"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:scaleType="fitCenter"
+                                android:contentDescription="AI助手"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI助手" android:textSize="11sp" android:textColor="@color/gray_light" android:paddingTop="4dp" android:textStyle="normal" android:fontFamily="sans-serif-light"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_columnWeight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:id="@+id/iconOpenShop"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                app:srcCompat="@drawable/ic_open_shop_new"
+                                android:tint="@color/black"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="我要开店" android:textSize="11sp" android:textColor="@color/gray_light" android:paddingTop="4dp" android:textStyle="normal" android:fontFamily="sans-serif-light"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_columnWeight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:id="@+id/iconAddress"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                app:srcCompat="@drawable/icon_address"
+                                android:tint="@color/black"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="地址" android:textSize="11sp" android:textColor="@color/gray_light" android:paddingTop="4dp" android:textStyle="normal" android:fontFamily="sans-serif-light"/>
+                        </LinearLayout>
+                    </GridLayout>
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+            <!-- 分类区占位符（在滚动时会被隐藏） -->
+            <LinearLayout
+            android:id="@+id/categoryRowPlaceholder"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@color/white"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="0dp">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:foregroundGravity="center_vertical"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="0dp">
+
+                    <TextView
+                        android:id="@+id/tab_recommend_placeholder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:text="推荐"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:textSize="14sp" />
+
+                    <View
+                        android:layout_width="14dp"
+                        android:layout_height="10dp"
+                        android:layout_gravity="end|bottom"
+                        android:layout_marginEnd="0dp"
+                        android:layout_marginBottom="2dp"
+                        android:background="@drawable/bg_recommend_underline"
+                        android:visibility="visible" />
+
+                </FrameLayout>
+
+                <HorizontalScrollView
+                    android:id="@+id/otherCategoryScrollPlaceholder"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:overScrollMode="never"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="0dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/otherCategoryContainerPlaceholder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <!-- 分类项保留原实现 -->
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+
+            <!-- 商品区 -->
+            <FrameLayout
+            android:id="@+id/contentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp">
+
+                <!-- 初始加载动画 -->
+                <LinearLayout
+                    android:id="@+id/initialLoadingContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:paddingTop="120dp"
+                    android:paddingBottom="120dp"
+                    android:visibility="visible">
+
+                    <ProgressBar
+                        style="?android:attr/progressBarStyleLarge"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:indeterminateTint="@color/tiktok_pink"
+                        android:layout_marginBottom="24dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="正在为您精心挑选商品..."
+                        android:textColor="@color/gray_light"
+                        android:textSize="16sp"
+                        android:textStyle="normal"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="总能发现好东西"
+                        android:textColor="@color/gray_light"
+                        android:textSize="14sp"
+                        android:textStyle="normal"
+                        android:alpha="0.7"/>
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/mallRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:paddingBottom="12dp"
+                    android:visibility="gone"/>
+
+                <!-- 空状态提示 -->
+                <LinearLayout
+                    android:id="@+id/emptyStateContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:paddingTop="80dp"
+                    android:paddingBottom="80dp"
+                    android:visibility="gone">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        app:srcCompat="@drawable/ic_empty_box"
+                        android:alpha="0.3"
+                        android:layout_marginBottom="16dp"/>
+
+                    <TextView
+                        android:id="@+id/emptyStateText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="该分类暂无商品"
+                        android:textColor="@color/gray_light"
+                        android:textSize="16sp"
+                        android:textStyle="normal"/>
+                </LinearLayout>
+
+                <!-- 分类加载覆盖层（覆盖商品区） -->
+                <FrameLayout
+                    android:id="@+id/categoryLoadingOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="@color/white"
+                    android:elevation="16dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:paddingTop="16dp"
+                        android:paddingBottom="16dp">
+
+                        <ProgressBar
+                            style="?android:attr/progressBarStyleLarge"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:indeterminate="true"
+                            android:indeterminateTint="@color/tiktok_pink"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="总能发现好东西"
+                            android:textColor="@color/gray_light"
+                            android:textSize="14sp"
+                            android:layout_marginTop="12dp"/>
+                    </LinearLayout>
+
+                </FrameLayout>
+            </FrameLayout>
+
+            </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- AI助手Fragment容器 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    </LinearLayout>
+
+</FrameLayout>
+
+

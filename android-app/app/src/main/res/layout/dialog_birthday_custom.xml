@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_bottom_sheet_top"
+    android:paddingTop="8dp"
+    android:paddingBottom="12dp">
+
+    <!-- top row: '不展示' switch and confirm button -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <TextView
+            android:id="@+id/db_label_hide"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="不展示"
+            android:textColor="@color/gray_dark"
+            android:textSize="16sp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true" />
+
+        <Switch
+            android:id="@+id/db_switch_hide"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/db_label_hide"
+            android:layout_marginStart="8dp"
+            android:layout_centerVertical="true" />
+
+        <TextView
+            android:id="@+id/db_confirm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="确定"
+            android:textColor="@color/tiktok_pink"
+            android:textSize="16sp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true" />
+    </RelativeLayout>
+
+    <!-- divider -->
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/grad_divider" />
+
+    <!-- DatePicker in spinner mode -->
+    <DatePicker
+        android:id="@+id/db_date_picker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:datePickerMode="spinner"
+        android:calendarViewShown="false" />
+
+</LinearLayout>
+
+

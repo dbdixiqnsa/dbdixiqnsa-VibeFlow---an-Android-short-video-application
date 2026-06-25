@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="240dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/bg_dialog_light">
+
+    <!-- 标题 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="取消订单"
+        android:textSize="18sp"
+        android:textColor="#FF333333"
+        android:textStyle="bold" />
+
+    <!-- 分隔线 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="#FFEEEEEE" />
+
+    <!-- 提示内容 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="确定要取消该订单吗？"
+        android:textSize="15sp"
+        android:textColor="#FF333333"
+        android:lineSpacingExtra="4dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="取消后优惠券将自动返还。"
+        android:textSize="13sp"
+        android:textColor="#FF666666"
+        android:lineSpacingExtra="4dp" />
+
+    <!-- 按钮区域 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <!-- 继续支付按钮 -->
+        <TextView
+            android:id="@+id/dialogCancelBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:minWidth="80dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:background="@drawable/bg_dialog_confirm_btn"
+            android:gravity="center"
+            android:text="继续支付"
+            android:textSize="14sp"
+            android:textColor="#FFFFFFFF" />
+
+        <!-- 确定取消按钮 -->
+        <TextView
+            android:id="@+id/dialogConfirmBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:minWidth="80dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_dialog_cancel_btn"
+            android:gravity="center"
+            android:text="确定取消"
+            android:textSize="14sp"
+            android:textColor="#FF666666" />
+
+    </LinearLayout>
+
+</LinearLayout>

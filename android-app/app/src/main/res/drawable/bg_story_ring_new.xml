@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <size
+        android:width="68dp"
+        android:height="68dp" />
+    <gradient
+        android:angle="135"
+        android:endColor="@color/tiktok_cyan"
+        android:startColor="@color/tiktok_pink" />
+    <padding
+        android:bottom="2dp"
+        android:left="2dp"
+        android:right="2dp"
+        android:top="2dp" />
+</shape>
+

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@android:color/transparent"
+    android:clickable="true"
+    android:focusable="true"
+    android:padding="4dp">
+
+    <!-- 卡片式容器，图片更大，标题和价格更紧凑 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_white_rounded"
+        android:padding="8dp">
+
+        <ImageView
+            android:id="@+id/itemRecoImage"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/goods" />
+
+        <TextView
+            android:id="@+id/itemRecoTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="商品名称示例"
+            android:textSize="13sp"
+            android:textColor="@color/black"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:layout_marginTop="6dp" />
+
+        <TextView
+            android:id="@+id/itemRecoPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¥0"
+            android:textSize="14sp"
+            android:textColor="@color/red"
+            android:textStyle="bold"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+</LinearLayout>
+

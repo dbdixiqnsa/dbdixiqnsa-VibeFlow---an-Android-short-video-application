@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/tiktok_card_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- 标题 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="举报"
+            android:textColor="@color/white"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="8dp" />
+
+        <!-- 举报说明 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="请选择举报原因"
+            android:textColor="@color/gray"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <!-- 举报原因单选组 -->
+        <RadioGroup
+            android:id="@+id/reasonRadioGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 垃圾信息 -->
+            <RadioButton
+                android:id="@+id/radioViolation"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:text="垃圾信息"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:buttonTint="@color/tiktok_pink"
+                android:paddingStart="12dp"
+                android:gravity="center_vertical" />
+
+            <!-- 违法违规 -->
+            <RadioButton
+                android:id="@+id/radioInfringement"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:text="违法违规"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:buttonTint="@color/tiktok_pink"
+                android:paddingStart="12dp"
+                android:gravity="center_vertical" />
+
+            <!-- 色情内容 -->
+            <RadioButton
+                android:id="@+id/radioSpam"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:text="色情内容"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:buttonTint="@color/tiktok_pink"
+                android:paddingStart="12dp"
+                android:gravity="center_vertical" />
+
+            <!-- 暴力内容 -->
+            <RadioButton
+                android:id="@+id/radioInappropriate"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:text="暴力内容"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:buttonTint="@color/tiktok_pink"
+                android:paddingStart="12dp"
+                android:gravity="center_vertical" />
+
+            <!-- 其他 -->
+            <RadioButton
+                android:id="@+id/radioOther"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:text="其他"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:buttonTint="@color/tiktok_pink"
+                android:paddingStart="12dp"
+                android:gravity="center_vertical" />
+
+        </RadioGroup>
+
+        <!-- 详细描述输入 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="详细描述（选填）"
+            android:textColorHint="@color/gray"
+            app:boxStrokeColor="@color/tiktok_pink"
+            app:hintTextColor="@color/white"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:boxBackgroundColor="@color/gray_dark"
+            app:boxStrokeWidth="1dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inputDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textMultiLine"
+                android:minLines="3"
+                android:maxLines="5"
+                android:gravity="top"
+                android:textColor="@color/white"
+                android:textColorHint="@color/gray" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 字数统计 -->
+        <TextView
+            android:id="@+id/descriptionCountText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="0/200"
+            android:textColor="@color/gray"
+            android:textSize="12sp"
+            android:gravity="end"
+            android:layout_marginTop="4dp" />
+
+        <!-- 按钮容器 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <!-- 取消按钮 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancel"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="取消"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/gray_dark"
+                app:cornerRadius="12dp" />
+
+            <!-- 提交按钮 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSubmit"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="提交"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/tiktok_pink"
+                app:cornerRadius="12dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

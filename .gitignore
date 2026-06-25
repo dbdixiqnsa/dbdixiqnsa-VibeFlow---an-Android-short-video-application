@@ -1,0 +1,19 @@
+# FRP日志文件
+frp-config/frp_0.52.3_windows_amd64/frpc.log
+# 忽略所有 Maven 编译目录
+target/
+*.class
+*.jar
+*.war
+*.ear
+# 前端依赖目录
+node_modules/
+
+# 前端编译打包目录
+dist/
+build/
+.output/
+.nuxt/
+.next/
+
+android-app/gradle/wrapper/gradle-*.zip

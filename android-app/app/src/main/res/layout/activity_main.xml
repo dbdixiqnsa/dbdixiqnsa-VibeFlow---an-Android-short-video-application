@@ -1,0 +1,1542 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:fitsSystemWindows="false">
+
+    <RelativeLayout
+        android:id="@+id/pageContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/bottomNavigationView">
+
+        <!-- 顶部导航栏（全局） -->
+        <LinearLayout
+            android:id="@+id/topNavigationBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="24dp"
+            android:background="@android:color/transparent"
+            android:elevation="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="0dp"
+            android:paddingBottom="0dp">
+
+            <ImageView
+                android:id="@+id/btnMenu"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="4dp"
+                android:src="@drawable/ic_menu"
+                android:tint="@color/white" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:weightSum="5">
+
+                <TextView
+                    android:id="@+id/tabRecommend"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="推荐"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/douyin_sans_bold" />
+
+                <TextView
+                    android:id="@+id/tabFollow"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="关注"
+                    android:textColor="@color/gray_light"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/douyin_sans_bold" />
+
+                <TextView
+                    android:id="@+id/tabShop"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="商城"
+                    android:textColor="@color/gray_light"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/douyin_sans_bold" />
+
+                <TextView
+                    android:id="@+id/tabHot"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="热点"
+                    android:textColor="@color/gray_light"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/douyin_sans_bold" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/btnSearch"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="4dp"
+                android:layout_marginRight="12dp"
+                android:src="@drawable/ic_search"
+                android:tint="@color/white" />
+        </LinearLayout>
+
+        <!-- 首页容器 -->
+        <RelativeLayout
+            android:id="@+id/homeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/black">
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/videoViewPager"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@id/topNavigationBar"
+                android:layout_above="@id/videoProgressBar"
+                android:clipToPadding="false" />
+
+            <!-- 没有视频时的提示 -->
+            <LinearLayout
+                android:id="@+id/noVideoTipContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:src="@drawable/ic_empty_box"
+                    app:tint="@color/gray_light" />
+
+                <TextView
+                    android:id="@+id/noVideoTipText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="暂无视频"
+                    android:textColor="@color/gray_light"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- 左侧触摸区域 -->
+            <View
+                android:id="@+id/leftTouchArea"
+                android:layout_width="80dp"
+                android:layout_height="500dp"
+                android:layout_below="@id/topNavigationBar"
+                android:layout_alignParentStart="true"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- 右侧触摸区域 -->
+            <View
+                android:id="@+id/rightTouchArea"
+                android:layout_width="80dp"
+                android:layout_height="300dp"
+                android:layout_below="@id/topNavigationBar"
+                android:layout_alignParentEnd="true"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <SeekBar
+                android:id="@+id/videoProgressBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:max="100"
+                android:paddingStart="20dp"
+                android:paddingTop="2dp"
+                android:paddingEnd="20dp"
+                android:progress="0"
+                android:progressBackgroundTint="#4D4D4D"
+                android:progressTint="@color/white"
+                android:splitTrack="false"
+                android:thumb="@drawable/progress_bar_thumb" />
+
+            <!-- 悬浮时间显示 -->
+            <TextView
+                android:id="@+id/videoTimeDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_above="@id/videoProgressBar"
+                android:layout_centerHorizontal="true"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_time_display"
+                android:elevation="4dp"
+                android:padding="8dp"
+                android:text="00:00 / 00:00"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </RelativeLayout>
+        
+        <!-- 商城容器 -->
+        <LinearLayout
+            android:id="@+id/mallContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:layout_below="@id/topNavigationBar" />
+
+
+        <!-- 消息页 -->
+        <LinearLayout
+            android:id="@+id/messagesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/topNavigationBar"
+            android:background="@color/tiktok_page_bg"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="32dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="0dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- 左侧占位，用于使标题水平居中 -->
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:padding="4dp"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="消息"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/btnAddMessage"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:padding="4dp"
+                    android:src="@drawable/add"
+                    android:tint="@color/white" />
+            </LinearLayout>
+
+            <!-- 关注用户故事：顶部水平滚动的头像 + 名称，样式与设计图一致 -->
+            <HorizontalScrollView
+                android:id="@+id/messageStoriesScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:gravity="center_vertical" >
+
+                    <!-- 状态设置（静态项）将移到好友头像后面，保持与头像相同的尺寸与间距 -->
+
+                    <!-- 动态区域：渲染好友头像 -->
+                    <LinearLayout
+                        android:id="@+id/messageStoriesContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:gravity="center_vertical" />
+                    
+                    <!-- 固定显示：状态设置（移除“发日常”，仅保留状态设置），放在好友头像之后，间距与头像一致 -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginEnd="20dp">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center_horizontal">
+
+                            <FrameLayout
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="@drawable/bg_status_circle"
+                                android:foregroundGravity="center">
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_status_svg"
+                                    android:tint="@null" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:text="状态设置"
+                                android:textColor="@color/white"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- 互动消息 卡片 改为消息列表中的首项，移除固定卡片 -->
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerMessages"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingTop="8dp" />
+        </LinearLayout>
+
+        <!-- 我的页（已重构：顶部渐变 + 个人信息区 + 功能卡片） -->
+        <ScrollView
+            android:id="@+id/profileContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/topNavigationBar"
+            android:background="@color/tiktok_page_bg"
+            android:paddingBottom="0dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp">
+
+                <!-- 顶部背景（渐变可由 drawable 替换，现使用已有卡片背景作为占位） -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="230dp">
+
+                    <!-- 动态封面背景 -->
+                    <ImageView
+                        android:id="@+id/ivMainCover"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/background"
+                        android:contentDescription="主页封面" />
+
+                    <!-- 左上：更换封面按钮 -->
+                    <LinearLayout
+                        android:id="@+id/btnChangeCoverTopLeft"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginTop="44dp"
+                        android:layout_gravity="top|start"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_pill_add_friend"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="12dp">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_camera"
+                            android:tint="@color/white"
+                            android:contentDescription="更换封面" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="更换封面"
+                            android:textColor="@color/white"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <!-- 右上：好友、搜索、菜单 三个按钮 -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="44dp"
+                        android:layout_marginEnd="12dp"
+                        android:gravity="center_vertical">
+
+                        <ImageButton
+                            android:id="@+id/btnVisitor"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_circle_button"
+                            android:src="@drawable/ic_friends"
+                            android:tint="@color/white"
+                            android:padding="5dp"
+                            android:layout_marginEnd="12dp" />
+
+                        <ImageButton
+                            android:id="@+id/btnMenuHeader"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_circle_button"
+                            android:src="@drawable/ic_menu_me"
+                            android:tint="@color/white"
+                            android:padding="5dp" />
+                    </LinearLayout>
+
+                    <!-- 渐变蒙版：从下到上深色渐变 -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/gradient_profile_overlay" />
+
+                    <!-- 底部：头像、用户名、UID -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="8dp"
+                        android:layout_marginTop="96dp"
+                        android:gravity="center_vertical">
+
+                        <com.tiktok.android_app.widget.AvatarHoleLayout
+                            android:layout_width="100dp"
+                            android:layout_height="100dp"
+                            android:layout_marginEnd="0dp"
+                            android:foregroundGravity="center"
+                            android:layout_gravity="center_vertical">
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_avatar_border" />
+
+                            <com.tiktok.android_app.widget.CircleImageView
+                                android:id="@+id/profileAvatar"
+                                android:layout_width="92dp"
+                                android:layout_height="92dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/default_user_photo" />
+
+                            <!-- actual green badge with plus -->
+                            <ImageView
+                                android:id="@+id/profileAddBadge"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="bottom|end"
+                                android:layout_marginEnd="6dp"
+                                android:layout_marginBottom="6dp"
+                                android:background="@drawable/bg_add_badge"
+                                android:src="@drawable/ic_plus_badge"
+                                android:tint="@android:color/white"
+                                android:scaleType="centerInside"
+                                android:padding="3dp"
+                                android:contentDescription="add badge" />
+                        </com.tiktok.android_app.widget.AvatarHoleLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:id="@+id/profileDisplayName"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=""
+                                    android:textColor="@color/white"
+                                    android:textSize="20sp"
+                                    android:textStyle="bold" />
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_marginStart="8dp"
+                                    android:src="@drawable/ic_tiktok_app"
+                                    android:tint="@color/white"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingTop="6dp"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="账号:"
+                                    android:textColor="@color/gray_light"
+                                    android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/profileDouyinId"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:text="64538154360"
+                                android:textColor="@color/gray_light"
+                                android:textSize="13sp" />
+
+                            </LinearLayout>
+                            
+                            <TextView
+                                android:id="@+id/profileBio"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingTop="6dp"
+                                android:text=""
+                                android:textColor="@color/white"
+                                android:textSize="14sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </FrameLayout>
+
+                <!-- 卡片区域：关注/粉丝/获赞 + 编辑/添加按钮等 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-8dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/profileStatsCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_section_card"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+
+                        <!-- counts row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:id="@+id/profileFavoriteCount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0"
+                                    android:textColor="@color/white"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="获赞"
+                                    android:textColor="@color/gray_light"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:id="@+id/profileMutualFollowCount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0"
+                                    android:textColor="@color/white"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="互关"
+                                    android:textColor="@color/gray_light"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:id="@+id/profileFollowingCount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="14"
+                                    android:textColor="@color/white"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="关注"
+                                    android:textColor="@color/gray_light"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:id="@+id/profileFollowerCount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="93"
+                                    android:textColor="@color/white"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="粉丝"
+                                    android:textColor="@color/gray_light"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- 编辑主页 按钮 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="12dp">
+
+                            <TextView
+                                android:id="@+id/btnEditProfile"
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_profile_button"
+                                android:gravity="center"
+                                android:text="编辑主页"
+                                android:textColor="@color/white"
+                                android:textSize="14sp" />
+
+                            <View
+                                android:layout_width="12dp"
+                                android:layout_height="1dp" />
+
+                            <TextView
+                                android:id="@+id/btnAddFriendInCard"
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_profile_button"
+                                android:gravity="center"
+                                android:text="添加朋友"
+                                android:textColor="@color/white"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <!-- 简短介绍 / 个性标签 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <ImageView
+                                android:id="@+id/profileSignatureIcon"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_marginEnd="6dp"
+                                android:src="@drawable/ic_edit_signature"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/profileSignature"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="点击添加介绍，让大家认识你..."
+                                android:textColor="@color/gray_light"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                        
+                        <!-- 话题标签（保留供 MainActivity 使用） -->
+                        <TextView
+                            android:id="@+id/profileTopicTag"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textColor="@color/white"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <!-- 功能图标行 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="12dp"
+                        android:padding="8dp">
+
+                        <LinearLayout
+                            android:id="@+id/btnMyOrder"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_order" android:tint="@color/white" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="我的订单" android:textColor="@color/gray_light" android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnWatchHistoryTop"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_watch_history" android:tint="@color/white" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="观看历史" android:textColor="@color/gray_light" android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/blacklistContainer"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_block" android:tint="@color/white" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="黑名单" android:textColor="@color/gray_light" android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/visitedUsersContainer"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_frequent_visitors" android:tint="@color/white" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="常访的人" android:textColor="@color/gray_light" android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- 标签/选项卡：作品 / 推荐 / 收藏 / 喜欢（ -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/tabWorks"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="作品"
+                            android:textColor="@color/white"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tabRecommendProfile"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="审核"
+                            android:textColor="@color/gray_light"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/tabCollection"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="收藏"
+                            android:textColor="@color/gray_light"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/tabLikes"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="喜欢"
+                            android:textColor="@color/gray_light"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <!-- 视频面板容器 -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp">
+
+                        <!-- 作品面板 -->
+                        <LinearLayout
+                            android:id="@+id/panelWorks"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/videoGridRecyclerView"
+                                android:layout_width="match_parent"
+                                android:layout_height="400dp"
+                                android:nestedScrollingEnabled="true"
+                                android:clipToPadding="false" />
+
+                            <LinearLayout
+                                android:id="@+id/loadMoreContainerWorks"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:gravity="center"
+                                android:orientation="horizontal"
+                                android:visibility="gone"
+                                android:paddingBottom="16dp">
+
+                                <ProgressBar
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:indeterminateTint="@color/white" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:text="加载中..."
+                                    android:textColor="@color/gray_light"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/emptyContainerWorks"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="48dp"
+                                android:paddingBottom="48dp"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="暂无作品"
+                                    android:textColor="@color/white"
+                                    android:textSize="16sp" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- 审核面板 -->
+                        <LinearLayout
+                            android:id="@+id/panelRecommend"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/recommendRecyclerView"
+                                android:layout_width="match_parent"
+                                android:layout_height="400dp"
+                                android:nestedScrollingEnabled="true"
+                                android:clipToPadding="false" />
+
+                            <LinearLayout
+                                android:id="@+id/loadMoreContainerRecommend"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:gravity="center"
+                                android:orientation="horizontal"
+                                android:visibility="gone"
+                                android:paddingBottom="16dp">
+
+                                <ProgressBar
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:indeterminateTint="@color/white" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:text="加载中..."
+                                    android:textColor="@color/gray_light"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/emptyContainerRecommend"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="48dp"
+                                android:paddingBottom="48dp"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="暂无审核的视频"
+                                    android:textColor="@color/white"
+                                    android:textSize="16sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- 收藏面板 -->
+                        <LinearLayout
+                            android:id="@+id/panelCollection"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/collectionRecyclerView"
+                                android:layout_width="match_parent"
+                                android:layout_height="400dp"
+                                android:nestedScrollingEnabled="true"
+                                android:clipToPadding="false" />
+
+                            <LinearLayout
+                                android:id="@+id/loadMoreContainerCollection"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:gravity="center"
+                                android:orientation="horizontal"
+                                android:visibility="gone"
+                                android:paddingBottom="16dp">
+
+                                <ProgressBar
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:indeterminateTint="@color/white" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:text="加载中..."
+                                    android:textColor="@color/gray_light"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/emptyContainerCollection"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="48dp"
+                                android:paddingBottom="48dp"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="暂无收藏的视频"
+                                    android:textColor="@color/white"
+                                    android:textSize="16sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- 喜欢面板 -->
+                        <LinearLayout
+                            android:id="@+id/panelLikes"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/likesRecyclerView"
+                                android:layout_width="match_parent"
+                                android:layout_height="400dp"
+                                android:nestedScrollingEnabled="true"
+                                android:clipToPadding="false" />
+
+                            <LinearLayout
+                                android:id="@+id/loadMoreContainerLikes"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:gravity="center"
+                                android:orientation="horizontal"
+                                android:visibility="gone"
+                                android:paddingBottom="16dp">
+
+                                <ProgressBar
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:indeterminateTint="@color/white" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:text="加载中..."
+                                    android:textColor="@color/gray_light"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/emptyContainerLikes"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="48dp"
+                                android:paddingBottom="48dp"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="暂无喜欢的视频"
+                                    android:textColor="@color/white"
+                                    android:textSize="16sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </FrameLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </RelativeLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_alignParentBottom="true"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:background="@color/bottom_nav_background"
+        android:elevation="8dp"
+        app:itemIconSize="24dp"
+        app:itemIconTint="@color/bottom_nav_item_color"
+        app:itemBackground="@drawable/bg_bottom_nav_item"
+        app:itemRippleColor="@android:color/transparent"
+        app:itemTextAppearanceActive="@style/BottomNavTextActive"
+        app:itemTextAppearanceInactive="@style/BottomNavTextInactive"
+        app:itemTextColor="@color/bottom_nav_item_color"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
+
+    <!-- 左侧侧滑菜单覆盖层 -->
+    <FrameLayout
+        android:id="@+id/leftSideMenuContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- scrim -->
+        <View
+            android:id="@+id/leftSideMenuScrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#80000000"
+            android:alpha="0" />
+
+        <!-- sliding panel -->
+        <LinearLayout
+            android:id="@+id/leftSideMenuPanel"
+            android:layout_width="300dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:orientation="vertical"
+            android:background="@color/tiktok_page_bg"
+            android:padding="16dp"
+            android:translationX="-300dp"
+            android:elevation="12dp">
+
+            <!-- 扫一扫 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="end|center_vertical"
+                android:paddingTop="24dp"
+                android:paddingBottom="12dp">
+
+
+                <LinearLayout
+                    android:id="@+id/leftBtnScan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_pill_add_friend"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="12dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_scan"
+                        android:tint="@color/white"
+                        android:contentDescription="扫一扫图标" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="扫一扫"
+                        android:textColor="@color/white"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 常用功能 -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="24dp">
+
+                    <!-- 常用功能 -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="常用功能"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp" />
+
+                    <GridLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:columnCount="3"
+                        android:alignmentMode="alignMargins"
+                        android:useDefaultMargins="true">
+
+                        <!-- 每个功能项：图标 + 文本 -->
+                        <LinearLayout android:id="@+id/btnWatchHistory" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:gravity="center" android:padding="8dp">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_history" android:tint="@color/white" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="观看历史" android:textColor="@color/gray_light" android:textSize="12sp" android:layout_marginTop="6dp" />
+                        </LinearLayout>
+                        <LinearLayout android:id="@+id/btnMyOrderBottom" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:gravity="center" android:padding="8dp" android:clickable="true" android:focusable="true">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_order" android:tint="@color/white" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="我的订单" android:textColor="@color/gray_light" android:textSize="12sp" android:layout_marginTop="6dp" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:id="@+id/btnCreatorCenterBottom"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_columnWeight="1"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:padding="8dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:background="?attr/selectableItemBackground">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_creator_center_png" android:tint="@color/white" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="创作者中心" android:textColor="@color/gray_light" android:textSize="12sp" android:layout_marginTop="6dp" />
+                        </LinearLayout>
+                        <LinearLayout android:id="@+id/btnCouponBottom" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:gravity="center" android:padding="8dp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_coupon_png" android:tint="@color/white" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="我的优惠券" android:textColor="@color/gray_light" android:textSize="12sp" android:layout_marginTop="6dp" />
+                        </LinearLayout>
+                        <LinearLayout android:id="@+id/btnCouponHall" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:gravity="center" android:padding="8dp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_coupon_hall_png" android:tint="@color/white" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="优惠卷大厅" android:textColor="@color/gray_light" android:textSize="12sp" android:layout_marginTop="6dp" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:gravity="center" android:padding="8dp">
+                            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_qrcode" android:tint="@color/white" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="我的二维码" android:textColor="@color/gray_light" android:textSize="12sp" android:layout_marginTop="6dp" />
+                        </LinearLayout>
+                    </GridLayout>
+
+                    <!-- 更多功能 按钮 -->
+                    <LinearLayout
+                        android:id="@+id/leftMoreFunctionsButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:background="@drawable/bg_profile_button"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="12dp">
+
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_menu" android:tint="@color/white" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="更多功能" android:textColor="@color/white" android:textSize="14sp" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Profile right-side slide menu overlay -->
+    <FrameLayout
+        android:id="@+id/profileSideMenuContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- scrim -->
+        <View
+            android:id="@+id/profileSideMenuScrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#80000000"
+            android:alpha="0" />
+
+        <!-- sliding panel -->
+        <LinearLayout
+            android:id="@+id/profileSideMenuPanel"
+            android:layout_width="300dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:orientation="vertical"
+            android:background="@color/tiktok_page_bg"
+            android:padding="16dp"
+            android:translationX="300dp"
+            android:elevation="12dp">
+
+            <!-- top buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="end"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp">
+
+                <!-- settings and scan buttons (icon left, text right) -->
+                <LinearLayout
+                    android:id="@+id/profileTopActionGroup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginEnd="8dp">
+
+                    <!-- 扫一扫 -->
+                    <LinearLayout
+                        android:id="@+id/btnScan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_pill_add_friend"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="12dp">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_scan"
+                            android:tint="@color/white"
+                            android:contentDescription="扫一扫图标" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="扫一扫"
+                            android:textColor="@color/white"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- content: reuse card style for items -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="24dp">
+
+                    <!-- placeholder for menu cards; keep a few items -->
+                    <!-- card: 我的订单 / 我的钱包 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_section_card"
+                        android:orientation="vertical"
+                        android:padding="0dp"
+                        android:layout_marginBottom="12dp">
+
+                        <LinearLayout
+                            android:id="@+id/btnMyOrderList"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_order"
+                                android:tint="@color/white" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="12dp"
+                                android:text="我的订单"
+                                android:textColor="@color/white"
+                                android:textSize="14sp" />
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:src="@drawable/ic_arrow_right"
+                                android:tint="@color/white" />
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:id="@+id/btnMyCoupons"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_coupon"
+                                android:tint="@color/white" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="12dp"
+                                android:text="我的优惠券"
+                                android:textColor="@color/white"
+                                android:textSize="14sp" />
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:src="@drawable/ic_arrow_right"
+                                android:tint="@color/white" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- card: 记录类项 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_section_card"
+                        android:orientation="vertical"
+                        android:padding="0dp"
+                        android:layout_marginBottom="12dp">
+
+                        <LinearLayout
+                            android:id="@+id/btnWatchHistoryList"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_history" android:tint="@color/white" />
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:text="观看历史" android:textColor="@color/white" android:textSize="14sp" />
+                            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_arrow_right" android:tint="@color/white" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- card: 创作者 / 客服 / 二维码 -->
+                    <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_section_card"
+                            android:orientation="vertical"
+                            android:padding="0dp"
+                            android:layout_marginBottom="12dp">
+
+                        <LinearLayout
+                            android:id="@+id/btnCreatorCenter"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_creator_center" android:tint="@color/white" />
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:text="创作者中心" android:textColor="@color/white" android:textSize="14sp" />
+                            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_arrow_right" android:tint="@color/white" />
+                        </LinearLayout>
+
+                        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@android:color/transparent" />
+
+                        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@android:color/transparent" />
+
+                        <LinearLayout
+                            android:id="@+id/btnMyQrCode"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_qrcode" android:tint="@color/white" />
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:text="我的二维码" android:textColor="@color/white" android:textSize="14sp" />
+                            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_arrow_right" android:tint="@color/white" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- card: 未成年人模式 / 清理缓存 / 切换账号 -->
+                    <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_section_card"
+                            android:orientation="vertical"
+                            android:padding="0dp"
+                            android:layout_marginBottom="12dp">
+                        <!-- 退出登录 -->
+                        <LinearLayout
+                            android:id="@+id/btnLogout"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:layout_marginTop="4dp">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_logout"
+                                android:tint="@null" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="12dp"
+                                android:text="退出登录"
+                                android:textColor="#d81e06"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </FrameLayout>
+</RelativeLayout>

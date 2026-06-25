@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="12dp"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:background="@drawable/bg_bottom_sheet_rounded"
+    android:elevation="8dp">
+
+    <!-- small handle -->
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_circle_gray"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="选择规格"
+        android:textSize="16sp"
+        android:textColor="@android:color/black"
+        android:paddingBottom="8dp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:id="@+id/skuSheetImage"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/goods"
+            android:background="@drawable/bg_sku_option_default"
+            android:padding="4dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginLeft="12dp">
+
+            <TextView
+                android:id="@+id/skuSheetSelectedSpec"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="已选：规格"
+                android:textSize="14sp"
+                android:textColor="@android:color/black" />
+
+            <TextView
+                android:id="@+id/skuSheetPrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="¥0"
+                android:textSize="16sp"
+                android:textColor="@android:color/holo_red_dark"
+                android:layout_marginTop="4dp" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="数量"
+            android:textSize="14sp"
+            android:textColor="@android:color/darker_gray" />
+
+        <TextView
+            android:id="@+id/skuQtyMaxLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="已达最大数量"
+            android:textSize="12sp"
+            android:textColor="#FF666666"
+            android:layout_marginLeft="8dp"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="8dp">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/skuQtyMinus"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_qty_button"
+            android:backgroundTint="@null"
+            android:text="-"
+            android:textSize="14sp"
+            android:textColor="#FF666666"
+            android:elevation="0dp"
+            android:stateListAnimator="@null"
+            android:translationZ="0dp"/>
+
+        <EditText
+            android:id="@+id/skuQtyText"
+            android:layout_width="44dp"
+            android:layout_height="28dp"
+            android:inputType="number"
+            android:gravity="center"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/bg_qty_button"
+            android:text="1"
+            android:textSize="14sp"
+            android:textColor="#FF333333"
+            android:imeOptions="actionDone"
+            android:cursorVisible="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:maxLength="5"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/skuQtyPlus"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_qty_button"
+            android:backgroundTint="@null"
+            android:text="+"
+            android:textSize="14sp"
+            android:textColor="#FF666666"
+            android:elevation="0dp"
+            android:stateListAnimator="@null"
+            android:translationZ="0dp"/>
+
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/skuList"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:overScrollMode="never" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="8dp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/skuSheetBuyBtn"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="加入购物车并立即购买"
+        android:background="@drawable/bg_addcart_button"
+        android:backgroundTint="@null"
+        android:textColor="#FFFFFFFF"
+        android:textSize="16sp"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>
+

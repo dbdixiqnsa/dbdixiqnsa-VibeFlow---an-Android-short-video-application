@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tag_like_state" type="id" />
+    <item name="tag_like_video_id" type="id" />
+    <item name="tag_favorite_state" type="id" />
+    <item name="tag_favorite_video_id" type="id" />
+    <item name="messages_badge" type="id" />
+</resources>
+

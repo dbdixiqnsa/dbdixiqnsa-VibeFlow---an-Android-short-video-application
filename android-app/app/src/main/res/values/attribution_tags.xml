@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="attribution_tags">
+        <item>video_playback</item>
+        <item>network_request</item>
+        <item>preload_manager</item>
+    </string-array>
+</resources>

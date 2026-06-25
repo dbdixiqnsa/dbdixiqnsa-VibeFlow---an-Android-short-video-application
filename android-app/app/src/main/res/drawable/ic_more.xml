@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <!-- 三个点的图标，简化为三个实心圆 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M247.172414,582.62069a70.62069,70.62069 0 1,0 0,-141.24138 70.62069,70.62069 0 0,0 0,141.24138z M511.999999,582.62069a70.62069,70.62069 0 1,0 0,-141.24138 70.62069,70.62069 0 0,0 0,141.24138z M776.827586,582.62069a70.62069,70.62069 0 1,0 0,-141.24138 70.62069,70.62069 0 0,0 0,141.24138z" />
+</vector>
+
+

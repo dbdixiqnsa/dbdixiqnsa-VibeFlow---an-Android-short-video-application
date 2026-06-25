@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 搜索好友页面专用按钮样式：透明背景 + 红色描边 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- 透明填充 -->
+    <solid android:color="@android:color/transparent" />
+
+    <!-- 红色描边，与文字颜色配合 -->
+    <stroke
+        android:width="1dp"
+        android:color="#FF2D55" />
+
+    <!-- 圆角 -->
+    <corners android:radius="18dp" />
+
+    <!-- 可选内边距（按钮内已有 padding，也能保证视觉一致） -->
+    <padding
+        android:left="8dp"
+        android:top="4dp"
+        android:right="8dp"
+        android:bottom="4dp" />
+</shape>
+

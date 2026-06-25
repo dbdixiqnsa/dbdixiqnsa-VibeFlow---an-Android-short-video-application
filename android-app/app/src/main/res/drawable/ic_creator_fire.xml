@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- 火焰图标 -->
+    <path
+        android:fillColor="#FFFF4444"
+        android:pathData="M16,2C16,2 10,10 10,16C10,20.4183 13.5817,24 18,24C19.3264,24 20.5639,23.6318 21.6066,23C20.1,25 17.8,27 16,28C14.2,27 11.9,25 10.3934,23C11.4361,23.6318 12.6736,24 14,24C15.6569,24 17,22.6569 17,21C17,19 19,16 19,14C19,10 16,8 16,2Z" />
+    <path
+        android:fillColor="#FFFF6B6B"
+        android:pathData="M16,6C16,6 13,11 13,14C13,16.2091 14.7909,18 17,18C17.5523,18 18,17.5523 18,17C18,15.5 16,13 16,11C16,9 16,6 16,6Z" />
+</vector>

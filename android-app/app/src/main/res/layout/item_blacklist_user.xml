@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="72dp"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:gravity="center_vertical"
+    android:background="@android:color/transparent">
+
+    <!-- 头像 -->
+    <ImageView
+        android:id="@+id/ivUserAvatar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/default_user_photo"
+        android:layout_marginEnd="12dp"
+        android:contentDescription="avatar" />
+
+    <!-- 名称与描述 -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvUserName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="用户名"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <TextView
+                android:id="@+id/tvUserAccount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="抖音号:xxxxx  粉丝:1234"
+                android:textColor="@color/gray_light"
+                android:textSize="12sp"
+                android:maxLines="2"
+                android:ellipsize="end" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- 解除拉黑按钮 -->
+    <TextView
+        android:id="@+id/btnUnblock"
+        android:layout_width="wrap_content"
+        android:layout_height="28dp"
+        android:gravity="center"
+        android:text="解除拉黑"
+        android:textColor="@color/white"
+        android:textSize="12sp"
+        android:background="@drawable/bg_unblock_button"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:layout_marginStart="8dp" />
+
+</LinearLayout>

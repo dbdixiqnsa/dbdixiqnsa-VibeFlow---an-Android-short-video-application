@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局基础样式 */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 全局深色背景，确保页面所有区域都是深色基底（注释使用中文） */
+  background-color: #0b0b0b;
+  color: #e6e6e6;
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+  /* 确保根容器背景为深色，避免绝对定位元素溢出时出现白色 */
+  background-color: #0b0b0b;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 输入框聚焦样式 */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* ---------------------------
+   霓虹环绕（全局样式）
+   说明：
+   - 两层环绕使用 conic-gradient 实现渐变线条效果
+   - 通过 blur + mix-blend-mode 增强发光效果
+   - 动画实现缓慢旋转（一个正向，一个反向）
+----------------------------*/
+.neon-wrapper {
+  /* 固定到视口中心，确保圆环与卡片始终在屏幕正中 */
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 更大半径：在桌面上使用 880px，随视口缩放（不超过 95vw） */
+  width: min(880px, 95vw);
+  height: min(880px, 95vw);
+  z-index: 0;
+  pointer-events: none;
+  flex-shrink: 0;
+  /* 默认把卡片向上微调，使卡片中心更靠近视觉上的环中心（可调整） */
+  --card-vertical-offset: -24%;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1), height 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neon-wrapper.register-mode {
+  width: min(1100px, 95vw);
+  height: min(1100px, 95vw);
+  transform: translate(-50%, calc(-50% + 30px));
+}
+
+.neon-wrapper.register-mode > .card {
+  --card-vertical-offset: -54%;
+}
+
+.neon-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(16px);
+  mix-blend-mode: screen;
+  opacity: 0.95;
+  z-index: 0;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1), height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neon-ring-1 {
+  background: conic-gradient(from 0deg, #ff4d6d, #ffd86b, #00ff99, #00bfff, #ff4d6d);
+  animation: neon-spin 14s linear infinite;
+}
+
+.neon-ring-2 {
+  width: 520px;
+  height: 520px;
+  background: conic-gradient(from 180deg, #00ff99, #ff4d6d, #ffd86b, #00bfff, #00ff99);
+  animation: neon-spin-rev 10s linear infinite;
+  opacity: 0.8;
+  filter: blur(10px);
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1), height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.register-mode .neon-ring-2 {
+  width: 680px;
+  height: 680px;
+}
+
+/* 内层暗色圆环，用于形成对比和“镂空”效果 */
+/* 已移除 .neon-inner 遮罩，保留此注释以示修改记录 */
+
+/* 旋转动画 */
+@keyframes neon-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes neon-spin-rev {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to   { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+/* 新增：SVG 多条发光路径样式 */
+.neon-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  filter: none;
+}
+.neon-path {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.95;
+  filter: url(#glow);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.neon-path.p1 { stroke: #ff4d6d; animation: neon-rotate 18s linear infinite; }
+.neon-path.p2 { stroke: #ffd86b; animation: neon-rotate-rev 12s linear infinite; stroke-width: 5; }
+.neon-path.p3 { stroke: #00ff99; animation: neon-rotate 14s linear infinite; stroke-width: 4; opacity: 0.9; }
+
+@keyframes neon-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes neon-rotate-rev {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+
+/* 把登录卡片提升到环的上方，避免被遮挡 */
+.neon-wrapper > .card {
+  /* 将卡片绝对定位到环的正中心，以卡片中心为参考点。
+     使用可调节的垂直偏移（--card-vertical-offset）来微调视觉中心对齐 */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, calc(-50% + var(--card-vertical-offset, 0%)));
+  z-index: 2;
+  pointer-events: auto;
+  /* 卡片宽度放大以匹配更大环，使用响应式限制 */
+  width: 500px;
+  height: 360px;
+  max-width: calc(100% - 160px);
+}
+
+/* 悬浮交互：卡片悬停时加速环速并增强发光 */
+.neon-wrapper:hover .neon-ring-1,
+.neon-wrapper:focus-within .neon-ring-1 {
+  animation-duration: 9s;
+  filter: blur(20px);
+}
+.neon-wrapper:hover .neon-ring-2,
+.neon-wrapper:focus-within .neon-ring-2 {
+  animation-duration: 6s;
+  filter: blur(14px);
+  opacity: 1;
+}
+
+/* 登录按钮的发光（配合霓虹） */
+.neon-wrapper button[type="submit"]:hover {
+  /* 移除悬浮动画效果 */
+  cursor: pointer;
+}
+.neon-wrapper button[type="submit"]:disabled {
+  cursor: not-allowed;
+}
+
+/* 响应式：在小屏幕上缩小环并减少动画强度 */
+@media (max-width: 640px) {
+  .neon-wrapper {
+    width: 420px;
+    height: 420px;
+  }
+  .neon-ring {
+    filter: blur(10px);
+    opacity: 0.85;
+  }
+  .neon-wrapper > .neon-inner {
+    width: 78%;
+    height: 78%;
+    max-width: 320px;
+    max-height: 320px;
+  }
+  .neon-wrapper:hover .neon-ring-1,
+  .neon-wrapper:hover .neon-ring-2 {
+    animation-duration: 12s;
+  }
+}
+
+/* 移动端性能优化：更小设备上停止动画 */
+@media (max-width: 420px) {
+  .neon-wrapper {
+    width: 320px;
+    height: 320px;
+  }
+  .neon-ring {
+    animation: none;
+    opacity: 0.8;
+    filter: blur(8px);
+  }
+}
+
+/* 无障碍：请求减少动画时禁用旋转 */
+@media (prefers-reduced-motion: reduce) {
+  .neon-ring {
+    animation: none !important;
+    transition: none !important;
+  }
+  .neon-wrapper button[type="submit"]:hover {
+    /* 移除悬浮动画效果 */
+    cursor: pointer;
+  }
+  .neon-wrapper button[type="submit"]:disabled {
+    cursor: not-allowed;
+  }
+}

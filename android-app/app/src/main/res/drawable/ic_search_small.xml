@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 搜索图标 - 带内边距缩小显示 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:drawable="@drawable/map_select_search"
+        android:width="16dp"
+        android:height="16dp" />
+</layer-list>

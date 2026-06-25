@@ -1,0 +1,35 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Documentation
+*.md
+!README.md
+
+# Build artifacts
+target/
+dist/
+build/
+*.exe
+*.dll
+*.so
+
+# Test files
+*_test.go
+test/
+tests/
+
+# Temporary files
+*.tmp
+*.log
+*.temp
+
+# OS files
+.DS_Store
+Thumbs.db

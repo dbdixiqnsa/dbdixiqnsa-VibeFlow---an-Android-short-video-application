@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: interact-service
+  cloud:
+    nacos:
+      config:
+        import-check:
+          enabled: false
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        namespace: ""
+        group: DEFAULT_GROUP
+        file-extension: yml
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        namespace: ""
+        group: DEFAULT_GROUP
+        register-enabled: true
+        port: 8083
+
+logging:
+  level:
+    com.alibaba.nacos: DEBUG
+    com.alibaba.cloud.nacos: DEBUG
+    org.springframework.cloud: DEBUG
+    com.alibaba.nacos.client: DEBUG
+    com.alibaba.nacos.common: DEBUG
+    # 降低Netty的详细日志输出
+    com.alibaba.nacos.shaded.io.grpc: WARN
+    com.alibaba.nacos.shaded.io.grpc.netty: WARN

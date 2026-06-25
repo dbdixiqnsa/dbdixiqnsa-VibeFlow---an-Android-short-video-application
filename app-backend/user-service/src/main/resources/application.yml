@@ -1,0 +1,248 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: user-service
+  # 文件上传配置 - 最大200MB
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+  cloud:
+    nacos:
+      config:
+        import-check:
+          enabled: false
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+  main:
+    allow-bean-definition-overriding: true
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/tiktok_db?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&useUnicode=true
+    username: ${DB_USERNAME:your_db_username}
+    password: ${DB_PASSWORD:your_db_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        use_sql_comments: true
+
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: 0
+    timeout: 2000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: your-email@qq.com
+    password: your-smtp-password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+# JWT配置
+jwt:
+  secret: ${JWT_SECRET:your_jwt_secret_key_here}
+  expiration: 86400  # 24小时
+  refresh-expiration: 604800  # 7天
+
+# Redis缓存配置
+redis:
+  key:
+    prefix: tiktok:user
+    expire:
+      user-info: 3600  # 1小时
+      token-blacklist: 86400  # 1天
+
+# Elasticsearch配置
+elasticsearch:
+  host: ${ELASTICSEARCH_HOST:localhost}
+  port: ${ELASTICSEARCH_PORT:9200}
+  index:
+    videos: tiktok_videos
+  sync:
+    batch-size: 500
+    full-sync-cron: "0 0 2 * * ?"  # 每天凌晨2点全量同步
+    incremental-interval: 600000  # 每10分钟增量同步
+
+# 邮件配置
+mail:
+  from: noreply@tiktok.com
+  templates:
+    register: register-verification.html
+    password-reset: password-reset.html
+
+# 内部 API 访问 token（用于服务间调用校验）
+internal:
+  api:
+    token: ${INTERNAL_API_TOKEN:your_internal_token_here}
+
+# 安全配置
+security:
+  password:
+    encoder: bcrypt
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:8080
+    allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+    allowed-headers: "*"
+    allow-credentials: true
+
+# 日志配置
+logging:
+  level:
+    com.tiktok.user: INFO
+    com.tiktok.common: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+    com.alibaba.nacos: WARN
+    com.alibaba.cloud.nacos: WARN
+    com.alibaba.nacos.client: WARN
+    com.alibaba.nacos.common: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 管理端点配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  health:
+    elasticsearch:
+      enabled: false
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+---
+# 生产环境配置
+spring:
+  config:
+    activate:
+      on-profile: prod
+  cloud:
+    nacos:
+      discovery:
+        namespace: tiktok-prod
+      config:
+        namespace: tiktok-prod
+
+  datasource:
+    url: jdbc:mysql://prod-db-host:3306/tiktok_db?useSSL=true&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&useUnicode=true
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  redis:
+    host: ${REDIS_HOST:prod-redis-host}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD}
+
+logging:
+  level:
+    com.tiktok.user: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+---
+# Docker环境配置
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:mysql://mysql:3306/tiktok_db?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&useUnicode=true
+    username: root
+    password: nacos
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: 6379
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        namespace: ""  # 使用默认的public命名空间
+        group: DEFAULT_GROUP
+        register-enabled: true
+        # 移除硬编码IP，让Nacos自动检测
+        # ip: ${NACOS_DISCOVERY_IP}
+        auto-register: true
+        port: 8081
+        naming-load-cache-at-start: false
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8848}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:nacos}
+        namespace: ""  # 使用默认的public命名空间
+        group: DEFAULT_GROUP
+        file-extension: yml
+
+# Docker profile: 禁用邮件和 Elasticsearch 健康检查，避免在容器内因不可达导致 actuator health 返回非健康状态
+management:
+  health:
+    mail:
+      enabled: false
+    elasticsearch:
+      enabled: false
+
+# Elasticsearch配置（Docker环境）
+elasticsearch:
+  host: ${ELASTICSEARCH_HOST:elasticsearch}
+  port: ${ELASTICSEARCH_PORT:9200}
+
+logging:
+  level:
+    com.tiktok.user: INFO
+
+# 阿里云 OSS 配置（请在生产环境通过 Nacos 或环境变量注入具体值）
+oss:
+  endpoint: ${OSS_ENDPOINT:oss-your-region.aliyuncs.com}
+  bucket-name: ${OSS_BUCKET:your_bucket_name}
+  access-key-id: ${OSS_ACCESS_KEY_ID:}
+  access-key-secret: ${OSS_ACCESS_KEY_SECRET:}

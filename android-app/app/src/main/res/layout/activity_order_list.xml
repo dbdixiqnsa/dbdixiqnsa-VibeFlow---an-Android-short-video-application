@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F6FA">
+
+    <!-- 顶部标题栏 -->
+    <LinearLayout
+        android:id="@+id/orderListTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:background="@drawable/bg_top_search_gradient_rounded"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
+
+        <ImageView
+            android:id="@+id/orderListBackBtn"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginTop="12dp"
+            android:src="@drawable/ic_back_black"
+            android:contentDescription="返回" />
+
+        <TextView
+            android:id="@+id/orderListTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:text="我的订单"
+            android:textSize="18sp"
+            android:textColor="@color/black"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- 状态筛选 Tab - 支持左右滑动 -->
+    <HorizontalScrollView
+        android:id="@+id/orderStatusTabScroll"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_below="@id/orderListTopBar"
+        android:background="@color/white"
+        android:scrollbars="none"
+        android:fillViewport="false">
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tabAll"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="60dp"
+                android:gravity="center"
+                android:text="全部"
+                android:textSize="14sp"
+                android:textColor="#FF333333"
+                android:textStyle="bold"
+                android:paddingHorizontal="12dp" />
+
+            <TextView
+                android:id="@+id/tabPending"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="60dp"
+                android:gravity="center"
+                android:text="待支付"
+                android:textSize="14sp"
+                android:textColor="#FF999999"
+                android:paddingHorizontal="12dp" />
+
+            <TextView
+                android:id="@+id/tabPaid"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="60dp"
+                android:gravity="center"
+                android:text="待发货"
+                android:textSize="14sp"
+                android:textColor="#FF999999"
+                android:paddingHorizontal="12dp" />
+
+            <TextView
+                android:id="@+id/tabShipped"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="60dp"
+                android:gravity="center"
+                android:text="待收货"
+                android:textSize="14sp"
+                android:textColor="#FF999999"
+                android:paddingHorizontal="12dp" />
+
+            <TextView
+                android:id="@+id/tabDelivered"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="60dp"
+                android:gravity="center"
+                android:text="已送达"
+                android:textSize="14sp"
+                android:textColor="#FF999999"
+                android:paddingHorizontal="12dp" />
+
+            <TextView
+                android:id="@+id/tabCompleted"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="60dp"
+                android:gravity="center"
+                android:text="已完成"
+                android:textSize="14sp"
+                android:textColor="#FF999999"
+                android:paddingHorizontal="12dp" />
+
+            <TextView
+                android:id="@+id/tabCancelled"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="60dp"
+                android:gravity="center"
+                android:text="已取消"
+                android:textSize="14sp"
+                android:textColor="#FF999999"
+                android:paddingHorizontal="12dp" />
+
+            <TextView
+                android:id="@+id/tabExpired"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="60dp"
+                android:gravity="center"
+                android:text="已过期"
+                android:textSize="14sp"
+                android:textColor="#FF999999"
+                android:paddingHorizontal="12dp" />
+
+            <TextView
+                android:id="@+id/tabRefunded"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:minWidth="60dp"
+                android:gravity="center"
+                android:text="已退款"
+                android:textSize="14sp"
+                android:textColor="#FF999999"
+                android:paddingHorizontal="12dp" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+    </HorizontalScrollView>
+
+    <!-- 分割线 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/orderStatusTabScroll"
+        android:background="#FFE0E0E0" />
+
+    <!-- 订单列表 -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/orderSwipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/orderStatusTabScroll"
+        android:layout_marginTop="0dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/orderRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="12dp"
+            android:paddingBottom="80dp" />
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- 空状态视图 -->
+    <LinearLayout
+        android:id="@+id/orderEmptyView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/orderStatusTabScroll"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/ic_empty_orders"
+            android:contentDescription="暂无订单" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="暂无订单"
+            android:textSize="16sp"
+            android:textColor="#FF999999" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="快去挑选心仪的商品吧"
+            android:textSize="14sp"
+            android:textColor="#FFCCCCCC" />
+
+    </LinearLayout>
+
+    <!-- 加载中视图 -->
+    <FrameLayout
+        android:id="@+id/orderLoadingView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/orderStatusTabScroll"
+        android:background="#F5F6FA"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="#FF0039" />
+
+    </FrameLayout>
+
+</RelativeLayout>

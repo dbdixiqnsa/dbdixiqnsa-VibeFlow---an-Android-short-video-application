@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 提示横幅背景：半透明的深色圆角条 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 使用 white_toast_bg 作为主色，60% 不透明深色 -->
+    <solid android:color="@color/white_toast_bg" />
+    <corners android:radius="8dp" />
+    <padding android:left="12dp" android:top="8dp" android:right="12dp" android:bottom="8dp" />
+</shape>

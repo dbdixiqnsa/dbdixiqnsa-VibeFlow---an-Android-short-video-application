@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- 从上到下的渐变，顶部透明留出标题栏空间，中下部渐变提升文字可读性 -->
+    <gradient
+        android:startColor="#00000000"
+        android:centerColor="#20000000"
+        android:endColor="#60000000"
+        android:angle="90"/>
+</shape>
+

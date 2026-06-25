@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:background="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="20dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <ImageView
+                android:id="@+id/address_back"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_arrow_back_bold"
+                android:tint="@color/black"
+                android:contentDescription="返回" />
+
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/address_tabs"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                app:tabIndicatorColor="@color/tiktok_pink"
+                app:tabSelectedTextColor="@color/tiktok_pink"
+                app:tabTextColor="@color/black"
+                app:tabMode="fixed" />
+
+        </LinearLayout>
+
+        <!-- Search box below tabs -->
+        <LinearLayout
+            android:id="@+id/search_layout"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical">
+
+            <!-- 左侧城市名称/加载状态 -->
+            <FrameLayout
+                android:id="@+id/city_container"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:id="@+id/tv_current_city"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text=""
+                    android:textSize="14sp"
+                    android:textColor="@color/black"
+                    android:gravity="center_vertical" />
+
+                <ProgressBar
+                    android:id="@+id/progress_city"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center_vertical"
+                    android:visibility="gone"
+                    android:indeterminateTint="@color/tiktok_pink" />
+
+            </FrameLayout>
+
+            <!-- 分隔线 -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="#DDDDDD" />
+
+            <!-- 右侧输入框 -->
+            <EditText
+                android:id="@+id/address_search"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_map_search_input"
+                android:hint="可输入街道/小区/写字楼"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:textColorHint="#999999"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:gravity="center_vertical"
+                android:drawableStart="@drawable/ic_search_small"
+                android:drawablePadding="6dp"
+                android:singleLine="true"
+                android:imeOptions="actionSearch" />
+
+            <!-- 重置按钮 -->
+            <TextView
+                android:id="@+id/btn_reset"
+                android:layout_width="48dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:text="重置"
+                android:textSize="12sp"
+                android:textColor="@color/black"
+                android:background="@drawable/bg_search_button"
+                android:visibility="gone" />
+
+            <!-- 搜索按钮 -->
+            <TextView
+                android:id="@+id/btn_search"
+                android:layout_width="48dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="4dp"
+                android:gravity="center"
+                android:text="搜索"
+                android:textSize="12sp"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_button_red" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:layout_marginTop="112dp" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

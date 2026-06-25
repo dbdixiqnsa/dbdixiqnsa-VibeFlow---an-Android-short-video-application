@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/bg_dialog_rounded">
+
+    <TextView
+        android:id="@+id/reviewDialogTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="商品评价"
+        android:textSize="18sp"
+        android:textColor="#FF333333"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="评分"
+            android:textSize="14sp"
+            android:textColor="#FF666666" />
+
+        <TextView
+            android:id="@+id/ratingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="(非常满意)"
+            android:textSize="14sp"
+            android:textColor="#FF666666"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
+
+    <!-- 自定义星级评分组件 -->
+    <LinearLayout
+        android:id="@+id/starRatingContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <ImageView
+            android:id="@+id/star1"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_star_filled"
+            android:contentDescription="1星"
+            android:padding="2dp" />
+
+        <ImageView
+            android:id="@+id/star2"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_star_filled"
+            android:contentDescription="2星"
+            android:padding="2dp" />
+
+        <ImageView
+            android:id="@+id/star3"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_star_filled"
+            android:contentDescription="3星"
+            android:padding="2dp" />
+
+        <ImageView
+            android:id="@+id/star4"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_star_filled"
+            android:contentDescription="4星"
+            android:padding="2dp" />
+
+        <ImageView
+            android:id="@+id/star5"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_star_filled"
+            android:contentDescription="5星"
+            android:padding="2dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="评价内容"
+        android:textSize="14sp"
+        android:textColor="#FF666666"
+        android:layout_marginBottom="8dp" />
+
+    <EditText
+        android:id="@+id/reviewContent"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:gravity="top"
+        android:hint="请输入商品评价..."
+        android:textSize="14sp"
+        android:textColor="#FF333333"
+        android:textColorHint="#FF999999"
+        android:background="@drawable/bg_review_input"
+        android:padding="12dp"
+        android:inputType="textMultiLine"
+        android:layout_marginBottom="20dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <TextView
+            android:id="@+id/reviewCancelBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="80dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="取消"
+            android:textSize="14sp"
+            android:textColor="#FF666666"
+            android:background="@drawable/bg_button_outline"
+            android:gravity="center"
+            android:layout_marginEnd="12dp" />
+
+        <TextView
+            android:id="@+id/reviewSubmitBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="80dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="提交"
+            android:textSize="14sp"
+            android:textColor="#FFFFFFFF"
+            android:background="@drawable/bg_button_orange"
+            android:gravity="center" />
+
+    </LinearLayout>
+
+</LinearLayout>
